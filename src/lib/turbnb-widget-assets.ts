@@ -1,4 +1,4 @@
-import { getSiteLocale } from '@/lib/site-locale';
+import { getSiteLocale, type SiteLocale } from '@/lib/site-locale';
 import { localizeWidgetProperties } from '@/lib/page-copy/shared-booking';
 import {
   getSharedMixedDepositObservation,
@@ -73,8 +73,8 @@ export const TURBNB_WIDGET_CSS: string | null = USE_TURBNB_WIDGET_V2 ? null : v1
 export function mergeTurboBookingCustomProperties(
   customProperties?: Record<string, unknown>
 ): Record<string, unknown> {
-  const locale =
-    TURBNB_DEFAULT_LOCALE !== 'en' ? TURBNB_DEFAULT_LOCALE : getSiteLocale();
+  const configured: SiteLocale = TURBNB_DEFAULT_LOCALE;
+  const locale = configured === 'en' ? getSiteLocale() : configured;
 
   const localized = localizeWidgetProperties(customProperties, locale);
   const deposit = localized.depositObservation;
