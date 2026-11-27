@@ -69,12 +69,20 @@ export const TURBNB_WIDGET_JS = resolveTurboWidgetJs();
 /** `null` en v2 (CSS inline en el bundle) */
 export const TURBNB_WIDGET_CSS: string | null = USE_TURBNB_WIDGET_V2 ? null : v1Css;
 
+/** El const del repo es un literal; se lee como string para que el build de .es/.nl/.fr compile. */
+function resolveWidgetLocale(): SiteLocale {
+  const configured = String(TURBNB_DEFAULT_LOCALE);
+  if (configured === 'es' || configured === 'nl' || configured === 'fr') {
+    return configured;
+  }
+  return getSiteLocale();
+}
+
 /** Inyecta locale del sitio; el resto de customProperties se conserva tal cual */
 export function mergeTurboBookingCustomProperties(
   customProperties?: Record<string, unknown>
 ): Record<string, unknown> {
-  const configured: SiteLocale = TURBNB_DEFAULT_LOCALE;
-  const locale = configured === 'en' ? getSiteLocale() : configured;
+  const locale = resolveWidgetLocale();
 
   const localized = localizeWidgetProperties(customProperties, locale);
   const deposit = localized.depositObservation;
