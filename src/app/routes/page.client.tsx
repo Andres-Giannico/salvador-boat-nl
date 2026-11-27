@@ -13,6 +13,8 @@ import {
 } from 'react-icons/fi';
 import { GiWaterSplash, GiFamilyHouse } from 'react-icons/gi';
 import { IconType } from 'react-icons';
+import { getRoutesCopy } from '@/lib/page-copy/marketing';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 // Helper to map icon name string back to component
 const iconMap: { [key: string]: IconType } = {
@@ -46,6 +48,17 @@ export default function RoutesClientPage({
   questionName, 
   answerText 
 }: RoutesClientPageProps) {
+  const copy = getRoutesCopy(getClientSiteLocale());
+  const west = westStops.map((stop, index) => ({
+    ...stop,
+    title: copy.west[index]?.title ?? stop.title,
+    description: copy.west[index]?.description ?? stop.description,
+  }));
+  const north = northStops.map((stop, index) => ({
+    ...stop,
+    title: copy.north[index]?.title ?? stop.title,
+    description: copy.north[index]?.description ?? stop.description,
+  }));
 
   // Animation variants for title stagger
   const sentence = {
@@ -68,7 +81,7 @@ export default function RoutesClientPage({
     },
   }
 
-  const titleText = "Our Ibiza Boat Routes";
+  const titleText = copy.title;
 
   return (
     <div className="bg-gradient-to-b from-blue-50 via-white to-cyan-50 min-h-screen">
@@ -108,7 +121,7 @@ export default function RoutesClientPage({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1.0 }} // Adjusted delay
           >
-            Departing from San Antonio, we explore the stunning West and North coasts. Discover the highlights of each route below.
+            {copy.subtitle}
           </motion.p>
         </div>
       </section>
@@ -126,14 +139,8 @@ export default function RoutesClientPage({
         >
           <FiWind className="w-8 h-8 text-blue-500 flex-shrink-0 mt-1" />
           <div>
-            {questionName && 
-              <h3 className="font-semibold text-lg text-gray-800 mb-1">{questionName}</h3> 
-            }
-            {answerText &&
-              <p className="text-gray-600">
-                {answerText}
-              </p>
-            }
+              <h3 className="font-semibold text-lg text-gray-800 mb-1">{copy.question}</h3>
+              <p className="text-gray-600">{copy.answer}</p>
           </div>
         </motion.div>
 
@@ -161,14 +168,12 @@ export default function RoutesClientPage({
             </div>
             <div className="p-6 md:p-8 flex-grow flex flex-col">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
-                <FiSun className="mr-3 text-orange-500"/> West Coast Route
+                <FiSun className="mr-3 text-orange-500"/> {copy.westTitle}
               </h2>
-              <p className="text-gray-600 mb-6">
-                San Antonio to Cala Conta. Iconic beaches, vibrant scenery, and Ibiza's best swim spots with crystal-clear turquoise waters.
-              </p>
-              <h3 className="font-semibold text-lg text-gray-700 mb-4 mt-auto pt-4 border-t border-gray-100">Key Stops & Highlights:</h3>
+              <p className="text-gray-600 mb-6">{copy.westBody}</p>
+              <h3 className="font-semibold text-lg text-gray-700 mb-4 mt-auto pt-4 border-t border-gray-100">{copy.stopsLabel}</h3>
               <div className="space-y-4">
-                {westStops.map((stop, index) => {
+                {west.map((stop, index) => {
                   const IconComponent = iconMap[stop.icon] || FiHelpCircle; // Map string back to component
                   return (
                     <div key={index} className="flex items-start gap-4 p-3 bg-gray-50/50 rounded-md border border-gray-100/60">
@@ -205,14 +210,12 @@ export default function RoutesClientPage({
             </div>
             <div className="p-6 md:p-8 flex-grow flex flex-col">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3 flex items-center">
-                <FiAnchor className="mr-3 text-teal-500"/> Northern Route
+                <FiAnchor className="mr-3 text-teal-500"/> {copy.northTitle}
               </h2>
-              <p className="text-gray-600 mb-6">
-                San Antonio towards Sa Foradada. Explore secluded coves like Cala Gració, pass by the famous Cala Salada, and anchor in the pristine waters near the iconic Sa Foradada rock formation.
-              </p>
-              <h3 className="font-semibold text-lg text-gray-700 mb-4 mt-auto pt-4 border-t border-gray-100">Key Stops & Highlights:</h3>
+              <p className="text-gray-600 mb-6">{copy.northBody}</p>
+              <h3 className="font-semibold text-lg text-gray-700 mb-4 mt-auto pt-4 border-t border-gray-100">{copy.stopsLabel}</h3>
               <div className="space-y-4">
-                {northStops.map((stop, index) => {
+                {north.map((stop, index) => {
                    const IconComponent = iconMap[stop.icon] || FiHelpCircle; // Map string back to component
                   return (
                     <div key={index} className="flex items-start gap-4 p-3 bg-gray-50/50 rounded-md border border-gray-100/60">

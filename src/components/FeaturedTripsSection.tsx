@@ -5,6 +5,7 @@ import TripCard from './ui/TripCard';
 import { DAY_TRIP_BADGE, SUNSET_TRIP_BADGE } from '@/lib/trip-schedule-copy';
 import { getClientSiteLocale } from '@/lib/site-locale';
 import { getFooterCopy } from '@/lib/page-copy/footer';
+import { getHomeSections } from '@/lib/page-copy/home-sections';
 
 // Animation variants
 const staggerContainer = {
@@ -133,8 +134,10 @@ const tripData = {
 export default function FeaturedTripsSection() {
   const locale = getClientSiteLocale();
   const labels = getFooterCopy(locale);
-  const midday = { ...tripData.middayTrip, badgeText: DAY_TRIP_BADGE[locale] };
-  const sunset = { ...tripData.sunsetTrip, badgeText: SUNSET_TRIP_BADGE[locale] };
+  const home = getHomeSections(locale);
+  const midday = { ...tripData.middayTrip, ...home.day, badgeText: DAY_TRIP_BADGE[locale] };
+  const sunset = { ...tripData.sunsetTrip, ...home.sunset, badgeText: SUNSET_TRIP_BADGE[locale] };
+  const charter = { ...tripData.privateCharter, ...home.privateCharter };
   return (
     <section className="py-8 md:py-12 bg-gradient-to-b from-white via-blue-50/10 to-transparent relative z-10">
       <motion.div 
@@ -147,10 +150,10 @@ export default function FeaturedTripsSection() {
             {labels.explore}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-gray-900">
-            Choose Your Ibiza Boat Experience
+            {home.chooseTitle}
           </h2>
           <p className="text-lg text-gray-600">
-            All-inclusive shared trips from €80 per adult, or exclusive private charters from €1350.
+            {home.chooseText}
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 max-w-7xl mx-auto">
@@ -166,9 +169,9 @@ export default function FeaturedTripsSection() {
             description={sunset.description}
           />
           <TripCard 
-            {...tripData.privateCharter} 
+            {...charter} 
             delay={0.3} 
-            description={tripData.privateCharter.description}
+            description={charter.description}
             imageUnoptimized
           />
         </div>

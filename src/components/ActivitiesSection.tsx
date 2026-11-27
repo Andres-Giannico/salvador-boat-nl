@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Sunset, Users, Waves, Anchor, Compass, Star, Sun, Heart } from 'lucide-react';
+import { getHomeSections } from '@/lib/page-copy/home-sections';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 const activities = [
   {
@@ -93,6 +95,12 @@ const staggerContainer = {
 };
 
 export default function ActivitiesSection() {
+  const home = getHomeSections(getClientSiteLocale());
+  const localized = activities.map((activity, index) => ({
+    ...activity,
+    title: home.activities[index]?.title ?? activity.title,
+    description: home.activities[index]?.description ?? activity.description,
+  }));
   return (
     <section className="py-12 md:py-16 lg:py-24 bg-gradient-to-b from-white to-blue-50 relative overflow-hidden">
       {/* Background decorations */}
@@ -111,10 +119,10 @@ export default function ActivitiesSection() {
           className="text-center mb-8 md:mb-12 lg:mb-16"
         >
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-display font-bold text-gray-900 mb-3 md:mb-4">
-            Our Activities
+            {home.activitiesTitle}
           </h2>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-            Discover all the unique experiences Salvador Boat offers you in the crystal clear waters of Ibiza
+            {home.activitiesText}
           </p>
         </motion.div>
 
@@ -126,7 +134,7 @@ export default function ActivitiesSection() {
           variants={staggerContainer}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8"
         >
-          {activities.map((activity) => {
+          {localized.map((activity) => {
             const IconComponent = activity.icon;
             return (
               <motion.div
@@ -153,7 +161,7 @@ export default function ActivitiesSection() {
 
                     {/* Arrow indicator */}
                     <div className="mt-4 md:mt-6 flex items-center text-blue-600 font-medium group-hover:translate-x-2 transition-transform">
-                      <span className="text-xs md:text-sm">Explore {activity.title}</span>
+                      <span className="text-xs md:text-sm">{home.explorePrefix} {activity.title}</span>
                       <svg className="w-3 h-3 md:w-4 md:h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
@@ -177,7 +185,7 @@ export default function ActivitiesSection() {
             href="/boat-trips"
             className="inline-flex items-center px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-semibold text-sm md:text-base rounded-full hover:from-blue-700 hover:to-teal-700 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl min-h-[48px] touch-manipulation"
           >
-            <span>View All Trips</span>
+            <span>{home.viewAll}</span>
             <svg className="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>

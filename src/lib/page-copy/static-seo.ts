@@ -69,6 +69,12 @@ const PAGES: Record<string, SeoMap> = {
     { title: "Snorkel boottocht Ibiza | Salvador", description: "Snorkeltocht op Ibiza met uitrusting, open bar en tapas inbegrepen." },
     { title: "Excursion snorkeling à Ibiza | Salvador", description: "Excursion snorkeling à Ibiza avec matériel, open bar et tapas inclus." }
   ),
+  gallery: pack(
+    { title: "Salvador Ibiza Photo Gallery", description: "Photos from day trips, sunset cruises and private charters aboard Salvador in Ibiza." },
+    { title: "Galería de fotos | Salvador Ibiza", description: "Fotos de las excursiones de día, atardecer y charters privados a bordo de Salvador en Ibiza." },
+    { title: "Fotogalerij | Salvador Ibiza", description: "Foto's van dagtochten, zonsondergang en privé charters aan boord van Salvador op Ibiza." },
+    { title: "Galerie photo | Salvador Ibiza", description: "Photos des excursions de jour, couchers de soleil et charters privés à bord de Salvador à Ibiza." }
+  ),
   family: pack(
     { title: "Family Boat Trips Ibiza | Salvador", description: "Family-friendly boat trips in Ibiza with life jackets, kids prices and calm west-coast stops." },
     { title: "Excursiones en familia en Ibiza | Salvador", description: "Excursiones en barco para familias en Ibiza, con chalecos, precio infantil y paradas tranquilas." },

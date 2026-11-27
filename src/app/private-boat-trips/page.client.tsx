@@ -19,6 +19,7 @@ import WhyChooseUsCard from '@/components/trips/WhyChooseUsCard';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { getPrivateCharterDepositObservation } from '@/lib/booking-deposit-policy';
 import { getPrivateCharterUi } from '@/lib/page-copy/private-charter';
+import { getPrivatePageCopy } from '@/lib/page-copy/private-page';
 import { getClientSiteLocale } from '@/lib/site-locale';
 import {
   mergeTurboBookingCustomProperties,
@@ -160,7 +161,16 @@ const includedItems = [
 
 // --- Componente Principal de la Página Cliente ---
 export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTripsClientPageProps) {
-  const ui = getPrivateCharterUi(getClientSiteLocale());
+  const locale = getClientSiteLocale();
+  const ui = getPrivateCharterUi(locale);
+  const page = getPrivatePageCopy(locale);
+  const included = page.included;
+  const charterFaqs = page.faqs;
+  const idealItems = perfectFor.map((item, index) => ({
+    ...item,
+    title: page.ideal[index]?.title ?? item.title,
+    description: page.ideal[index]?.description ?? item.description,
+  }));
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [showDirectWidget, setShowDirectWidget] = useState(false);
@@ -403,7 +413,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              Premium Experience
+              {page.badge}
             </motion.span>
             
             <motion.h1 
@@ -464,7 +474,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 transition={{ duration: 0.2 }}
               >
                 <FiUsers className="mr-2 text-cyan-300" />
-                <span>Up to 35 Guests</span>
+                <span>{page.guestsBadge}</span>
               </motion.div>
               <motion.div 
                 className="flex items-center bg-black/40 backdrop-blur-sm px-5 py-2.5 rounded-full text-sm md:text-base border border-white/10 shadow-lg"
@@ -472,7 +482,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 transition={{ duration: 0.2 }}
               >
                 <FiMap className="mr-2 text-cyan-300" />
-                <span>Curated Routes</span>
+                <span>{page.routesBadge}</span>
               </motion.div>
               <motion.div 
                 className="flex items-center bg-black/40 backdrop-blur-sm px-5 py-2.5 rounded-full text-sm md:text-base border border-white/10 shadow-lg"
@@ -480,7 +490,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 transition={{ duration: 0.2 }}
               >
                 <FiGift className="mr-2 text-cyan-300" />
-                <span>Ideal for Groups</span>
+                <span>{page.groupsBadge}</span>
               </motion.div>
             </motion.div>
             
@@ -501,7 +511,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Book Your Charter Now
+                {page.bookNow}
               </motion.button>
             </motion.div>
           </motion.div>
@@ -538,7 +548,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                   <button 
                     onClick={() => setShowDirectWidget(false)}
                     className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
-                    aria-label="Close Booking Widget"
+                    aria-label={page.closeLabel}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -556,10 +566,10 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                     </div>
                     <div className="ml-3">
                       <p className="text-sm text-blue-800">
-                        <span className="font-medium">Note:</span> This section is for booking a <strong>private charter (entire group)</strong>. 
-                        If you are looking for individual tickets for our shared trips, please visit our 
-                        <Link href="/boat-trips" className="font-medium underline ml-1 hover:text-blue-600">
-                          boat trips page
+                        <span className="font-medium">{page.noteLabel}</span> {page.noteBody}{' '}
+                        {page.noteAfter}{' '}
+                        <Link href="/boat-trips" className="font-medium underline hover:text-blue-600">
+                          {page.noteLink}
                         </Link>.
                       </p>
                     </div>
@@ -577,7 +587,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                   transition={{ delay: 0.3 }} // Pequeño delay para que aparezca después del widget
                 >
                   <p className="text-sm text-blue-800">
-                    <strong>Upgrade Options:</strong> Enhance your experience with our premium tapas menu (€35pp + VAT) or add bottles of spirits (€55/bottle + VAT, includes mixers). Ask for details!
+                    {page.upgrade}
                   </p>
                 </motion.div>
 
@@ -637,8 +647,8 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 transition={{ duration: 0.8 }}
               >
                 <WhatsIncluded 
-                  items={includedItems} // Use the simplified data format
-                  title="What Your Private Charter Includes"
+                  items={included}
+                  title={page.includesTitle}
                   // Pass specific styling props if needed, otherwise defaults will be used
                   bgColor="bg-teal-50"
                   textColor="text-teal-900"
@@ -655,7 +665,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8 }}
               >
-                 <TripGallery images={galleryImages} title="Charter Moments Gallery" />
+                 <TripGallery images={galleryImages} title={page.galleryTitle} />
               </motion.section>
 
               {/* FAQs */}
@@ -665,7 +675,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8 }}
               >
-                <FAQ items={faqs} title="Charter FAQs" />
+                <FAQ items={charterFaqs} title={page.faqTitle} />
               </motion.section>
             </motion.div>
 
@@ -680,7 +690,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 {/* Charter Details Card */}
                 <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                   <div className="p-6 space-y-6">
-                    <h3 className="text-2xl font-bold text-gray-800">Charter Details & Booking</h3>
+                    <h3 className="text-2xl font-bold text-gray-800">{page.detailsTitle}</h3>
                     
                     <div className="space-y-4">
                       <div className="flex items-center justify-between py-2">
@@ -688,9 +698,9 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                           <div className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100">
                             <FiClock className="w-4 h-4 text-blue-600" />
                           </div>
-                          <span className="text-gray-700 font-medium">Duration:</span>
+                          <span className="text-gray-700 font-medium">{page.durationLabel}</span>
                         </div>
-                        <span className="text-gray-900">4 Hours (+ up to 2 Extra)</span>
+                        <span className="text-gray-900">{page.durationValue}</span>
                       </div>
                       
                       <div className="flex items-center justify-between py-2">
@@ -698,9 +708,9 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                           <div className="w-8 h-8 flex items-center justify-center rounded-full bg-purple-100">
                             <FiUsers className="w-4 h-4 text-purple-600" />
                           </div>
-                          <span className="text-gray-700 font-medium">Capacity:</span>
+                          <span className="text-gray-700 font-medium">{page.capacityLabel}</span>
                         </div>
-                        <span className="text-gray-900">Up to 35 Guests</span>
+                        <span className="text-gray-900">{page.capacityValue}</span>
                       </div>
 
                       <div className="pt-4">
@@ -708,20 +718,20 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                           <div className="w-8 h-8 flex items-center justify-center rounded-full bg-green-100">
                             <FiDollarSign className="w-4 h-4 text-green-600" />
                           </div>
-                          <span className="text-gray-700 font-medium">Pricing (4 Hours):</span>
+                          <span className="text-gray-700 font-medium">{page.pricingLabel}</span>
                         </div>
                         <ul className="space-y-2 ml-11">
                           <li className="flex justify-between text-gray-600">
-                            <span>Low Season:</span>
-                            <span className="font-medium">€1350 + €30/PP Bar </span>
+                            <span>{page.lowSeason}</span>
+                            <span className="font-medium">{page.lowPrice}</span>
                           </li>
                           <li className="flex justify-between text-gray-600">
-                            <span>High Season:</span>
-                            <span className="font-medium">€1650 + €30/PP Bar </span>
+                            <span>{page.highSeason}</span>
+                            <span className="font-medium">{page.highPrice}</span>
                           </li>
                           <li className="flex justify-between text-gray-600">
-                            <span>Extra Hour:</span>
-                            <span className="font-medium">€500</span>
+                            <span>{page.extraHour}</span>
+                            <span className="font-medium">{page.extraPrice}</span>
                           </li>
                         </ul>
                       </div>
@@ -733,23 +743,23 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                       onClick={handleBookButtonClick}
                       className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
                     >
-                      Book Your Charter Now
+                      {page.bookNow}
                     </button>
 
                     <p className="text-sm text-gray-500 text-center">
-                      Excludes 21% VAT. Full day & custom quotes available.{' '}
+                      {page.vatNote}{' '}
                       <a href="/contact" className="text-blue-600 hover:text-blue-700 font-medium">
-                        Contact for questions
+                        {page.contactLink}
                       </a>
                     </p>
                   </div>
                 </div>
 
                 {/* Componente Why Choose Us Card */}
-                <WhyChooseUsCard />
+                <WhyChooseUsCard title={page.whyTitle} items={page.why} />
                 
                 {/* Componente Perfect For Card */}
-                <PerfectForCard title="Ideal For..." items={perfectFor} />
+                <PerfectForCard title={page.idealTitle} items={idealItems} />
 
               </motion.div>
             </aside>

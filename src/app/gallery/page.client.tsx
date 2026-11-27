@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiX, FiPlay } from 'react-icons/fi';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { getGalleryCopy } from '@/lib/page-copy/gallery';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 // Define the type for image data passed as prop
 interface GalleryImage {
@@ -21,6 +23,7 @@ interface GalleryClientPageProps {
 // const allImages = [ ... ];
 
 export default function GalleryClientPage({ images }: GalleryClientPageProps) {
+  const copy = getGalleryCopy(getClientSiteLocale());
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -72,7 +75,7 @@ export default function GalleryClientPage({ images }: GalleryClientPageProps) {
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent"
         >
-          Salvador Ibiza Gallery
+          {copy.title}
         </motion.h1>
 
         {/* Gallery Description */}
@@ -83,40 +86,28 @@ export default function GalleryClientPage({ images }: GalleryClientPageProps) {
           className="max-w-4xl mx-auto text-center mb-16"
         >
           <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-            Discover the magic of <strong>Salvador Ibiza boat trips</strong> through our stunning photo gallery. 
-            From breathtaking aerial views to intimate moments of joy, these images capture the essence of our 
-            <strong>all-inclusive boat experiences</strong> around the beautiful island of Ibiza.
+            {copy.intro}
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             <div className="bg-white rounded-lg p-6 shadow-md">
-              <h3 className="text-lg font-bold text-blue-600 mb-3">🌅 Sunset Adventures</h3>
-              <p className="text-gray-600 text-sm">
-                Experience the legendary Ibiza sunsets from our traditional wooden boat. Golden hour magic, 
-                romantic moments, and unforgettable memories captured at sea.
-              </p>
+              <h3 className="text-lg font-bold text-blue-600 mb-3">{copy.sunsetTitle}</h3>
+              <p className="text-gray-600 text-sm">{copy.sunsetText}</p>
             </div>
             
             <div className="bg-white rounded-lg p-6 shadow-md">
-              <h3 className="text-lg font-bold text-cyan-600 mb-3">🏄‍♀️ Water Sports Fun</h3>
-              <p className="text-gray-600 text-sm">
-                Paddle boarding, kayaking, and snorkeling adventures in crystal-clear Mediterranean waters. 
-                Our guests enjoying the 15 premium SUP boards and water sports equipment.
-              </p>
+              <h3 className="text-lg font-bold text-cyan-600 mb-3">{copy.sportsTitle}</h3>
+              <p className="text-gray-600 text-sm">{copy.sportsText}</p>
             </div>
             
             <div className="bg-white rounded-lg p-6 shadow-md">
-              <h3 className="text-lg font-bold text-orange-600 mb-3">🍾 All-Inclusive Luxury</h3>
-              <p className="text-gray-600 text-sm">
-                Spanish tapas, premium drinks, and gourmet experiences onboard. See how we create 
-                the perfect all-inclusive atmosphere for our day and sunset trips.
-              </p>
+              <h3 className="text-lg font-bold text-orange-600 mb-3">{copy.luxuryTitle}</h3>
+              <p className="text-gray-600 text-sm">{copy.luxuryText}</p>
             </div>
           </div>
           
           <p className="text-lg text-gray-700 mt-8 font-medium">
-            Ready to create your own memories? <a href="/boat-trips" className="text-blue-600 hover:underline">Book your Salvador Ibiza adventure today</a> 
-            and become part of our incredible gallery!
+            {copy.ctaBefore} <a href="/boat-trips" className="text-blue-600 hover:underline">{copy.ctaLink}</a> {copy.ctaAfter}
           </p>
         </motion.div>
 
@@ -233,10 +224,10 @@ export default function GalleryClientPage({ images }: GalleryClientPageProps) {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-              Experience Salvador Ibiza
+              {copy.videoTitle}
             </h2>
             <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-              Take a virtual journey with us and discover the magic of our boat trips
+              {copy.videoText}
             </p>
           </motion.div>
 
@@ -247,7 +238,7 @@ export default function GalleryClientPage({ images }: GalleryClientPageProps) {
             <div className="relative pb-[56.25%] h-0">
               <iframe
                 src="https://www.youtube.com/embed/0SN3YMMwUEk?autoplay=0&rel=0&showinfo=0&modestbranding=1"
-                title="Salvador Ibiza Boat Experience"
+                title={copy.videoFrame}
                 className="absolute top-0 left-0 w-full h-full rounded-2xl"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -269,7 +260,7 @@ export default function GalleryClientPage({ images }: GalleryClientPageProps) {
               href="/boat-trips" 
               className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-full font-semibold hover:from-blue-700 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
             >
-              Book Your Experience
+              {copy.book}
             </a>
           </motion.div>
         </div>

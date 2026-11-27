@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { IconType } from 'react-icons';
 import { FiMail, FiPhone, FiMapPin, FiCheckCircle, FiPlusCircle, FiBriefcase, FiUsers, FiSun, FiAward, FiCoffee, FiHelpCircle } from 'react-icons/fi';
 import { GiPartyPopper, GiTeamIdea, GiSailboat } from 'react-icons/gi';
+import { getCorporateCopy } from '@/lib/page-copy/marketing';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 // Import reusable components
 import TripGallery from '@/components/trips/TripGallery'; 
@@ -104,6 +106,22 @@ export default function CorporateEventsClientPage({
   idealFor, 
   included 
 }: CorporateClientPageProps) {
+  const copy = getCorporateCopy(getClientSiteLocale());
+  const localizedHighlights = highlights.map((item, index) => ({
+    ...item,
+    title: copy.highlights[index]?.title ?? item.title,
+    description: copy.highlights[index]?.description ?? item.description,
+  }));
+  const localizedIdeal = idealFor.map((item, index) => ({
+    ...item,
+    title: copy.ideal[index]?.title ?? item.title,
+    description: copy.ideal[index]?.description ?? item.description,
+  }));
+  const localizedIncluded = included.map((item, index) => ({
+    ...item,
+    name: copy.included[index]?.name ?? item.name,
+    description: copy.included[index]?.description ?? item.description,
+  }));
 
   // Animation Variants
   const stagger = { animate: { transition: { staggerChildren: 0.1 } } };
@@ -137,18 +155,18 @@ export default function CorporateEventsClientPage({
             variants={fadeIn}
             className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold mb-5 leading-tight tracking-tight drop-shadow-lg"
           >
-            Elevate Your <span className="text-cyan-300">Corporate Event</span>
+            {copy.heroBefore} <span className="text-cyan-300">{copy.heroAccent}</span>
           </motion.h1>
           <motion.p 
             variants={fadeIn} 
             className="text-lg md:text-2xl max-w-3xl mx-auto mb-10 text-blue-100 drop-shadow-md"
           >
-            Host unforgettable team-building days, client meetings, or incentive trips aboard the stunning Salvador Ibiza.
+            {copy.heroText}
           </motion.p>
           <motion.div variants={fadeIn}>
             <Link href="/private-boat-trips#direct-booking-section">
               <span className="inline-block bg-white text-teal-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
-                Book a Private Charter
+                {copy.heroCta}
               </span>
             </Link>
           </motion.div>
@@ -166,14 +184,10 @@ export default function CorporateEventsClientPage({
           className="text-center mb-20 md:mb-28 max-w-4xl mx-auto"
         >
             <motion.h2 variants={fadeIn} className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Motivation & Team Cohesion at Sea
+              {copy.cohesionTitle}
             </motion.h2>
-            <motion.p variants={fadeIn} className="text-lg text-gray-600 mb-6">
-              Organize an unforgettable corporate event outside the office. Whether for team building, employee incentives, or client appreciation, our boat trips are the perfect option to strengthen team bonds in a unique and inspiring setting.
-            </motion.p>
-            <motion.p variants={fadeIn} className="text-lg text-gray-600">
-              Escape the routine and offer your team a day of connection and enjoyment in an incomparable environment. We take care of every detail, from punctuality to customization, to ensure a smooth and successful experience.
-            </motion.p>
+            <motion.p variants={fadeIn} className="text-lg text-gray-600 mb-6">{copy.cohesion1}</motion.p>
+            <motion.p variants={fadeIn} className="text-lg text-gray-600">{copy.cohesion2}</motion.p>
         </motion.section>
 
         {/* Why Choose Us / Highlights Section (Slightly Updated Text) */}
@@ -184,10 +198,10 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.2 }}
           className="text-center mb-20 md:mb-28 max-w-4xl mx-auto"
         >
-          <motion.h2 variants={fadeIn} className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">An Inspiring Environment for Your Team</motion.h2>
-          <motion.p variants={fadeIn} className="text-lg text-gray-600 mb-12">We offer a professional yet relaxed setting with all the amenities to make your team feel comfortable and enjoy the experience.</motion.p>
+          <motion.h2 variants={fadeIn} className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{copy.inspireTitle}</motion.h2>
+          <motion.p variants={fadeIn} className="text-lg text-gray-600 mb-12">{copy.inspireText}</motion.p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
-            {highlights.map((item, index) => {
+            {localizedHighlights.map((item, index) => {
               const IconComponent = iconMap[item.icon] || FiHelpCircle;
               return (
                 <motion.div
@@ -215,7 +229,7 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.2 }}
           className="mb-20 md:mb-28"
         >
-           <PerfectForCard items={idealFor} title="Perfect For Your Corporate Needs" />
+           <PerfectForCard items={localizedIdeal} title={copy.idealTitle} />
         </motion.section>
         
         {/* Included Features Section */}
@@ -225,9 +239,9 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.2 }}
           className="bg-gradient-to-br from-teal-50 via-white to-emerald-50 p-8 md:p-12 rounded-2xl shadow-lg border border-gray-100 mb-20 md:mb-28"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-10">Standard Corporate Charter Package</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-teal-800 mb-10">{copy.packageTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 max-w-4xl mx-auto">
-            {included.map((item, index) => (
+            {localizedIncluded.map((item, index) => (
               <motion.div 
                 key={index} 
                 initial={{ opacity: 0, x: -15 }}
@@ -251,10 +265,10 @@ export default function CorporateEventsClientPage({
               className="text-center mt-10 pt-6 border-t border-teal-200/60"
             > 
               <p className="text-teal-700 mb-3">
-                Need more? Enhance your event with premium catering, spirits, or extended hours.
+                {copy.more}
               </p>
               <Link href="/contact" className="font-medium text-teal-800 hover:text-teal-600 underline transition-colors">
-                Contact us to discuss customization
+                {copy.contactCustom}
               </Link>
            </motion.div>
         </motion.section>
@@ -266,7 +280,7 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.1 }}
           className="mb-20 md:mb-28"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Your Exclusive Venue at Sea</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">{copy.galleryTitle}</h2>
           <TripGallery images={galleryImages} title="" /> {/* Title removed as heading exists */}
         </motion.section>
 
@@ -277,7 +291,7 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.1 }}
           className="mb-20 md:mb-28"
         >
-           <FAQ items={corporateFaqs} title="Frequently Asked Questions" />
+           <FAQ items={copy.faqs} title={copy.faqTitle} />
         </motion.section>
 
         {/* Final CTA / Booking Section */}
@@ -287,16 +301,14 @@ export default function CorporateEventsClientPage({
           viewport={{ once: true, amount: 0.3 }}
           className="text-center bg-white p-10 md:p-16 rounded-2xl shadow-xl border border-gray-100"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Ready to Impress?</h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Book Salvador Ibiza for your next corporate event and provide an experience your team or clients won't forget.
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{copy.readyTitle}</h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">{copy.readyText}</p>
           <Link href="/private-boat-trips#direct-booking-section"> 
             <span className="inline-block bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold py-4 px-10 rounded-lg shadow-xl text-lg transition duration-300 transform hover:scale-105">
-               Check Availability & Book
+               {copy.book}
             </span>
           </Link>
-          <p className="mt-6 text-sm text-gray-500">Or <Link href="/contact" className="underline hover:text-blue-600">contact us</Link> with any questions.</p>
+          <p className="mt-6 text-sm text-gray-500">{copy.or} <Link href="/contact" className="underline hover:text-blue-600">{copy.contact}</Link></p>
         </motion.section>
 
       </div>

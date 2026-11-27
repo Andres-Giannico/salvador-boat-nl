@@ -4,31 +4,22 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { FiAnchor, FiHeart, FiSunrise, FiUsers } from 'react-icons/fi';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-
-const values = [
-  {
-    icon: <FiHeart className="w-6 h-6" />,
-    title: "Passion for Excellence",
-    description: "We&apos;re dedicated to providing the highest quality service in every detail of your experience"
-  },
-  {
-    icon: <FiAnchor className="w-6 h-6" />,
-    title: "Maritime Expertise",
-    description: "Years of experience navigating Ibiza&apos;s waters, ensuring safe and unforgettable journeys"
-  },
-  {
-    icon: <FiSunrise className="w-6 h-6" />,
-    title: "Unique Experiences",
-    description: "Creating magical moments and memories that last a lifetime"
-  },
-  {
-    icon: <FiUsers className="w-6 h-6" />,
-    title: "Customer Focus",
-    description: "Your satisfaction and comfort are our top priorities"
-  }
-];
+import { getAboutCopy } from '@/lib/page-copy/marketing';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 export default function AboutClientPage() {
+  const copy = getAboutCopy(getClientSiteLocale());
+  const valueIcons = [
+    <FiHeart key="heart" className="w-6 h-6" />,
+    <FiAnchor key="anchor" className="w-6 h-6" />,
+    <FiSunrise key="sun" className="w-6 h-6" />,
+    <FiUsers key="users" className="w-6 h-6" />,
+  ];
+  const values = copy.values.map((value, index) => ({
+    icon: valueIcons[index],
+    title: value.title,
+    description: value.description,
+  }));
   // Animation variants for title stagger
   const sentence = {
     hidden: { opacity: 1 },
@@ -49,7 +40,7 @@ export default function AboutClientPage() {
     },
   }
 
-  const titleText = "The Salvador Ibiza Story";
+  const titleText = copy.title;
 
   return (
     <div className="min-h-screen bg-white">
@@ -91,7 +82,7 @@ export default function AboutClientPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
           >
-            Creating unforgettable maritime experiences in the heart of the Mediterranean
+            {copy.subtitle}
           </motion.p>
         </div>
       </section>
@@ -113,13 +104,9 @@ export default function AboutClientPage() {
               viewport={{ once: true }}
               className="space-y-6"
             >
-              <h2 className="text-3xl font-bold mb-4">Our Journey</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Salvador Ibiza was born from a deep passion for the Mediterranean Sea and the magical island of Ibiza. What started as a dream to share the beauty of Ibiza&apos;s crystal-clear waters has evolved into a premium boat charter service that combines luxury, comfort, and unforgettable experiences.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                Our commitment to excellence and attention to detail has made us a preferred choice for those seeking extraordinary maritime adventures in Ibiza.
-              </p>
+              <h2 className="text-3xl font-bold mb-4">{copy.journeyTitle}</h2>
+              <p className="text-gray-600 leading-relaxed">{copy.journey1}</p>
+              <p className="text-gray-600 leading-relaxed">{copy.journey2}</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -183,18 +170,10 @@ export default function AboutClientPage() {
               viewport={{ once: true }}
               className="space-y-6 lg:order-1"
             >
-              <h2 className="text-3xl font-bold mb-4">The Salvador Experience</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Step aboard our meticulously maintained vessel, equipped with modern amenities while preserving its classic charm. With spacious decks, comfortable seating areas, and state-of-the-art safety equipment, we ensure every journey is as comfortable as it is memorable.
-              </p>
+              <h2 className="text-3xl font-bold mb-4">{copy.experienceTitle}</h2>
+              <p className="text-gray-600 leading-relaxed">{copy.experience}</p>
               <ul className="space-y-3">
-                {[
-                  "Spacious sun deck for relaxation",
-                  "Premium sound system",
-                  "Comfortable seating areas",
-                  "Water sports equipment",
-                  "Modern safety features"
-                ].map((feature, index) => (
+                {copy.features.map((feature, index) => (
                   <li key={index} className="flex items-center space-x-2">
                     <FiAnchor className="text-blue-500 w-5 h-5" />
                     <span>{feature}</span>
@@ -212,10 +191,8 @@ export default function AboutClientPage() {
               viewport={{ once: true }}
               className="space-y-6"
             >
-              <h2 className="text-3xl font-bold mb-4">Meet Our Crew</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Our experienced and passionate crew is the heart of Salvador Ibiza. With extensive knowledge of the local waters and a commitment to exceptional service, they ensure every journey is safe, comfortable, and truly unforgettable.
-              </p>
+              <h2 className="text-3xl font-bold mb-4">{copy.crewTitle}</h2>
+              <p className="text-gray-600 leading-relaxed">{copy.crew}</p>
               <div className="mt-8">
                 <Image
                   src="/images/crew-boat.jpeg"

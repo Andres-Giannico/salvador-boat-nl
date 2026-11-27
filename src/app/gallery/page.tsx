@@ -1,12 +1,7 @@
-import { Metadata } from 'next';
 import GalleryClientPage from './page.client';
-import { pageAlternates } from '@/config/site';
+import { staticPageMetadata } from '@/lib/page-copy/static-seo';
 
-export const metadata: Metadata = {
-  title: 'Salvador Ibiza Photo Gallery | Boat Trips & Experiences',
-  description: 'Explore the beauty of Ibiza through our photo gallery. See stunning images from our day trips, sunset voyages, and private charters aboard the Salvador boat.',
-  alternates: pageAlternates('/gallery'),
-};
+export const metadata = staticPageMetadata('gallery', '/gallery');
 
 // Define the type for image data
 interface GalleryImage {

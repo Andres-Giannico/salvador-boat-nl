@@ -5,8 +5,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiPhone, FiMail, FiMapPin, FiClock, FiArrowRight } from 'react-icons/fi';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import { getContactCopy } from '@/lib/page-copy/marketing';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 export default function ContactClientPage() {
+  const copy = getContactCopy(getClientSiteLocale());
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-white">
       {/* Breadcrumbs */}
@@ -26,10 +29,10 @@ export default function ContactClientPage() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-              Contact Us
+              {copy.title}
             </h1>
             <p className="text-lg text-gray-700 mb-8">
-              Get in touch with us to plan your perfect boat trip in Ibiza
+              {copy.subtitle}
             </p>
           </motion.div>
         </div>
@@ -48,7 +51,7 @@ export default function ContactClientPage() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100"
               >
-                <h2 className="text-3xl font-bold mb-8 text-gray-900">Contact Information</h2>
+                <h2 className="text-3xl font-bold mb-8 text-gray-900">{copy.info}</h2>
                 
                 {/* Increased spacing */}
                 <div className="space-y-8">
@@ -63,7 +66,7 @@ export default function ContactClientPage() {
                       <FiPhone className="w-7 h-7 text-blue-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-500 mb-1">Phone</p>
+                      <p className="text-sm font-medium text-gray-500 mb-1">{copy.phone}</p>
                       <p className="text-lg font-semibold text-gray-900">+34 871 181 393</p>
                       <p className="text-lg font-semibold text-gray-900">+34 681 611 598</p>
                     </div>
@@ -75,7 +78,7 @@ export default function ContactClientPage() {
                       <FiMail className="w-7 h-7 text-blue-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-500 mb-1">Email</p>
+                      <p className="text-sm font-medium text-gray-500 mb-1">{copy.email}</p>
                       <a href="mailto:info@salvadoribiza.com" className="text-lg font-semibold text-blue-600 hover:text-blue-700 hover:underline break-all">
                         info@salvadoribiza.com
                       </a>
@@ -88,15 +91,15 @@ export default function ContactClientPage() {
                       <FiMapPin className="w-7 h-7 text-blue-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-500 mb-1">Location</p>
-                      <p className="text-lg font-semibold text-gray-900">San Antonio Port, Ibiza</p>
+                      <p className="text-sm font-medium text-gray-500 mb-1">{copy.locationLabel}</p>
+                      <p className="text-lg font-semibold text-gray-900">{copy.location}</p>
                       <a 
                         href="https://www.google.com/maps/dir//Boat+Trip+Salvador+Ibiza,+Avinguda+del+Doctor+Fleming,+07820+Sant+Antoni+de+Portmany,+Balearic+Islands/@38.9792996,1.3059022,17z"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:text-blue-700 text-sm font-semibold inline-flex items-center mt-2 group"
                       >
-                        Get Directions
+                        {copy.directions}
                         <FiArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                       </a>
                     </div>
@@ -108,9 +111,9 @@ export default function ContactClientPage() {
                       <FiClock className="w-7 h-7 text-blue-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-500 mb-1">Opening Hours</p>
-                      <p className="text-lg font-semibold text-gray-900">Late Morning - Early Evening</p>
-                      <p className="text-sm font-medium text-gray-500">Daily during season</p>
+                      <p className="text-sm font-medium text-gray-500 mb-1">{copy.hoursLabel}</p>
+                      <p className="text-lg font-semibold text-gray-900">{copy.hours}</p>
+                      <p className="text-sm font-medium text-gray-500">{copy.hoursNote}</p>
                     </div>
                   </motion.div>
                 </div>
@@ -125,7 +128,7 @@ export default function ContactClientPage() {
                     className="w-full object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                    <p className="text-white text-sm">Our waterfront cabin at San Antonio Port</p>
+                    <p className="text-white text-sm">{copy.cabin}</p>
                   </div>
                 </div>
               </motion.div>
@@ -164,7 +167,7 @@ export default function ContactClientPage() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-3xl font-bold mb-8 text-gray-900">
-              Ready to Book Your Trip?
+              {copy.cta}
             </h2>
             {/* Enhanced Button Style */}
             <Link href="/boat-trips">
@@ -173,7 +176,7 @@ export default function ContactClientPage() {
                 whileTap={{ scale: 0.95 }}
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold py-4 px-10 rounded-lg shadow-lg transition duration-300 transform hover:-translate-y-0.5"
               >
-                View Available Trips <FiArrowRight className="ml-1 w-5 h-5"/>
+                {copy.ctaButton} <FiArrowRight className="ml-1 w-5 h-5"/>
               </motion.span>
             </Link>
           </motion.div>

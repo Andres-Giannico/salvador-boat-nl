@@ -10,7 +10,18 @@ const whyChooseItems = [
   { icon: FiSmile, title: "Effortless Enjoyment", text: "All-inclusive drinks & gear means you just relax and have fun." },
 ];
 
-const WhyChooseUsCard = () => {
+const WhyChooseUsCard = ({
+  title = "Why Choose Salvador?",
+  items,
+}: {
+  title?: string;
+  items?: { title: string; text: string }[];
+}) => {
+  const rows = whyChooseItems.map((item, index) => ({
+    icon: item.icon,
+    title: items?.[index]?.title ?? item.title,
+    text: items?.[index]?.text ?? item.text,
+  }));
   return (
     <motion.div 
       className="bg-gradient-to-br from-blue-500 to-cyan-500 text-white rounded-xl shadow-lg p-6 border border-blue-600 relative overflow-hidden"
@@ -29,9 +40,9 @@ const WhyChooseUsCard = () => {
         </svg>
       </div>
       
-      <h3 className="text-xl font-semibold mb-4 text-center relative">Why Choose Salvador?</h3>
+      <h3 className="text-xl font-semibold mb-4 text-center relative">{title}</h3>
       <div className="space-y-4 relative">
-        {whyChooseItems.map((item, index) => (
+        {rows.map((item, index) => (
           <motion.div 
             key={index} 
             className="flex items-start gap-3 p-2 rounded-lg hover:bg-white/10 transition-colors duration-300"

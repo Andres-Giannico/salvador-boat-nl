@@ -7,8 +7,11 @@ import { GiSailboat } from 'react-icons/gi';
 import { motion } from 'framer-motion';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { SHARED_MIXED_DEPOSIT_OBSERVATION } from '@/lib/booking-deposit-policy';
+import { getBookNowCopy } from '@/lib/page-copy/marketing';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 export default function BookNowClientPage() {
+  const copy = getBookNowCopy(getClientSiteLocale());
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-100 via-white to-orange-100/50 py-28 pb-24 md:py-36 md:pb-32">
       {/* Breadcrumbs */}
@@ -25,7 +28,7 @@ export default function BookNowClientPage() {
           transition={{ duration: 0.5 }}
           className="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-12 md:mb-16"
         >
-          Book Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Ibiza Adventure</span>
+          {copy.title} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">{copy.accent}</span>
         </motion.h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12">
@@ -40,11 +43,11 @@ export default function BookNowClientPage() {
             <div className="p-4 md:p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-5">
                 <span className="bg-cyan-100 p-2 rounded-full inline-block"><FiSun className="w-7 h-7 text-cyan-600" /></span>
-                <h2 className="text-2xl md:text-3xl font-semibold text-gray-800">Day Trip</h2>
+                <h2 className="text-2xl md:text-3xl font-semibold text-gray-800">{copy.dayTitle}</h2>
               </div>
               <div className="prose prose-sm sm:prose-base text-gray-600 mb-4">
                 <p>
-                  Join our popular 3-hour day trip on the waters of Ibiza. Departure time depends on your date — you&apos;ll see the exact time when you book and on your voucher. Includes drinks, snacks, swim stops, and good vibes.
+                  {copy.dayBody}
                 </p>
               </div>
               <Link 
@@ -52,11 +55,11 @@ export default function BookNowClientPage() {
                 className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors mb-6 mt-4 self-start"
               >
                 <FiInfo className="w-4 h-4" />
-                <span>More Info about Day Trip</span>
+                <span>{copy.dayMore}</span>
               </Link>
 
               <div className="mt-auto -mx-1 sm:mx-0 bg-gradient-to-br from-gray-100 to-cyan-50/50 rounded-lg p-0 sm:p-3 md:p-4 sm:border sm:border-gray-200 sm:shadow-inner">
-                <h3 className="text-lg font-semibold text-center text-gray-700 mb-2 sm:mb-3 px-2 pt-3 sm:pt-0">Book Day Trip</h3>
+                <h3 className="text-lg font-semibold text-center text-gray-700 mb-2 sm:mb-3 px-2 pt-3 sm:pt-0">{copy.dayBook}</h3>
                 <TurbnbWidget
                   id="turbnb-booking-day"
                   companyId={2}
@@ -93,11 +96,11 @@ export default function BookNowClientPage() {
             <div className="p-4 md:p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-5">
                 <span className="bg-orange-100 p-2 rounded-full inline-block"><FiMoon className="w-7 h-7 text-orange-600" /></span>
-                <h2 className="text-2xl md:text-3xl font-semibold text-gray-800">Sunset Trip</h2>
+                <h2 className="text-2xl md:text-3xl font-semibold text-gray-800">{copy.sunsetTitle}</h2>
               </div>
               <div className="prose prose-sm sm:prose-base text-gray-600 mb-4">
                 <p>
-                  Experience the magical sunset on a ~3-hour evening cruise. Departure follows the sunset on your date — exact time when you book and on your voucher.
+                  {copy.sunsetBody}
                 </p>
               </div>
               <Link 
@@ -105,11 +108,11 @@ export default function BookNowClientPage() {
                 className="inline-flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-800 transition-colors mb-6 mt-4 self-start"
               >
                 <FiInfo className="w-4 h-4" />
-                <span>More Info about Sunset Trip</span>
+                <span>{copy.sunsetMore}</span>
               </Link>
 
               <div className="mt-auto -mx-1 sm:mx-0 bg-gradient-to-br from-gray-100 to-orange-50/50 rounded-lg p-0 sm:p-3 md:p-4 sm:border sm:border-gray-200 sm:shadow-inner">
-                <h3 className="text-lg font-semibold text-center text-gray-700 mb-2 sm:mb-3 px-2 pt-3 sm:pt-0">Book Sunset Trip</h3>
+                <h3 className="text-lg font-semibold text-center text-gray-700 mb-2 sm:mb-3 px-2 pt-3 sm:pt-0">{copy.sunsetBook}</h3>
                 <TurbnbWidget
                   id="turbnb-booking-sunset"
                   companyId={2}
