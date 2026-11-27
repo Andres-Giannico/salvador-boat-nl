@@ -15,10 +15,8 @@ import FAQ from '@/components/trips/FAQ';
 import TurbnbWidget from '@/components/booking/TurbnbWidget';
 import { getDayTripSidebarSchedule } from '@/lib/trip-schedule-copy';
 import { getDayTripHeroCopy, getDayTripFaqs } from '@/lib/seo-i18n';
-import {
-  BOOKING_GUARANTEE_SHARED_CANCELLATION,
-  SHARED_MIXED_DEPOSIT_OBSERVATION,
-} from '@/lib/booking-deposit-policy';
+import { getDayTripUi } from '@/lib/page-copy/trip-ui';
+import { getSharedBookingUi } from '@/lib/page-copy/shared-booking';
 import { getClientSiteLocale } from '@/lib/site-locale';
 
 // Galería de imágenes para el viaje - Ampliada con fotos aéreas
@@ -40,28 +38,11 @@ const images = [
   { src: "/images/boat/dos-chica-disfrutand.webp", alt: "Friends laughing and enjoying the boat trip" },
 ];
 
-// Aspectos destacados del viaje
-const tripHighlights = [
-  {
-    icon: <FiCompass className="w-6 h-6 text-blue-600" />,
-    title: "Flexible Routes",
-    description: "Our captain chooses the best route based on weather conditions, ensuring an optimal experience every time."
-  },
-  {
-    icon: <GiWaterSplash className="w-6 h-6 text-cyan-600" />,
-    title: "Water Activities",
-    description: "Enjoy paddle surfing, kayaking, snorkeling, and swimming in crystal-clear waters."
-  },
-  {
-    icon: <GiPartyPopper className="w-6 h-6 text-orange-500" />,
-    title: "Premium Service",
-    description: "Spanish tapas, fresh fruit, and unlimited drinks including sangria, beer, wine, and cava."
-  },
-  {
-    icon: <FiMusic className="w-6 h-6 text-purple-600" />,
-    title: "Ultimate Comfort",
-    description: "Lounge beds, shaded areas, wet bar, clean facilities, and premium Fusion sound system."
-  }
+const highlightIcons = [
+  <FiCompass key="routes" className="w-6 h-6 text-blue-600" />,
+  <GiWaterSplash key="water" className="w-6 h-6 text-cyan-600" />,
+  <GiPartyPopper key="service" className="w-6 h-6 text-orange-500" />,
+  <FiMusic key="comfort" className="w-6 h-6 text-purple-600" />,
 ];
 
 // Preguntas frecuentes — locale-aware via seo-i18n
@@ -83,6 +64,13 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
   const heroCopy = getDayTripHeroCopy(locale);
   const tripFAQs = getDayTripFaqs(locale);
   const scheduleCopy = getDayTripSidebarSchedule(locale);
+  const ui = getDayTripUi(locale);
+  const booking = getSharedBookingUi(locale);
+  const tripHighlights = ui.highlights.map((item, index) => ({
+    icon: highlightIcons[index],
+    title: item.title,
+    description: item.description,
+  }));
 
   return (
     <div className="bg-gray-50">
@@ -121,15 +109,15 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
           <div className="flex flex-wrap justify-center gap-4 mb-8">
             <div className="flex items-center bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full">
               <FiClock className="mr-2 text-blue-400" />
-              <span>3 Hours</span>
+              <span>{ui.hoursBadge}</span>
             </div>
             <div className="flex items-center bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full">
               <FiMapPin className="mr-2 text-blue-400" />
-              <span>San Antonio</span>
+              <span>{ui.placeBadge}</span>
             </div>
             <div className="flex items-center bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full">
               <FiDollarSign className="mr-2 text-blue-400" />
-              <span>All-Inclusive</span>
+              <span>{ui.inclusiveBadge}</span>
             </div>
           </div>
           <Link href="#booking-widget">
@@ -138,7 +126,7 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               whileTap={{ scale: 0.95 }}
               className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300"
             >
-              View Live Availability
+              {ui.viewAvailability}
             </motion.span>
           </Link>
         </motion.div>
@@ -156,19 +144,13 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Your Perfect Mediterranean Adventure</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">{ui.overviewTitle}</h2>
               <div className="prose prose-lg text-gray-600 mb-8 max-w-none">
-                 <p>
-                  Welcome aboard Salvador Ibiza, your gateway to the <strong>most authentic boat tour in Ibiza</strong>. Our traditional wooden boat provides the perfect setting for our Mixed Daytime Tour, designed for travelers of all ages ready to experience the island's beauty from the sea.
-                </p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">Explore Ibiza's Stunning Coastline</h3>
-                <p>
-                  Every day is a new adventure. Our <strong>expert local captain</strong> assesses the weather and sea conditions to select the ideal route. We'll either navigate north towards the beautiful coves of <strong>Cala Salada and Punta Galera</strong>, or head west to explore the famous beaches of <strong>Cala Bassa and Cala Conta</strong>. This ensures you always get the best possible journey on the day of your trip.
-                </p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">All-Inclusive Fun for Everyone</h3>
-                <p>
-                  This is more than just a boat trip; it's a complete <strong>3-hour Mediterranean experience</strong>. Perfect for solo travelers, couples, families, and friends, our tour includes everything you need. Dive into crystal-clear waters for a swim, try <strong>paddle boarding and snorkeling</strong>, or simply relax on deck. All while enjoying our <strong>all-inclusive open bar</strong>, delicious Spanish tapas, and a fantastic soundtrack.
-                </p>
+                 <p>{ui.p1}</p>
+                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">{ui.hCoast}</h3>
+                <p>{ui.pCoast}</p>
+                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">{ui.hInclusive}</h3>
+                <p>{ui.pInclusive}</p>
               </div>
             </motion.div>
 
@@ -182,7 +164,7 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
             >
               <TripGallery 
                 images={images}
-                title="Day Trip Highlights Gallery" 
+                title={ui.galleryTitle} 
               />
             </motion.div>
           </div>
@@ -191,14 +173,14 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
           <div className="lg:col-span-1">
             <div className="sticky top-28 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
               <div className="bg-blue-600 text-white p-6">
-                <h3 className="text-2xl font-bold mb-2">Trip Details</h3>
-                <p className="opacity-90">All-inclusive daytime adventure</p>
+                <h3 className="text-2xl font-bold mb-2">{ui.sidebarTitle}</h3>
+                <p className="opacity-90">{ui.sidebarSubtitle}</p>
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-start">
                   <FiClock className="mt-1 mr-3 text-blue-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Duration</h4>
+                    <h4 className="font-semibold text-gray-800">{ui.durationLabel}</h4>
                     <p className="text-gray-600">{scheduleCopy.durationMain}</p>
                     <p className="text-sm text-gray-600 mt-1">{scheduleCopy.durationEstimate}</p>
                     <p className="text-xs text-gray-500 mt-1.5">{scheduleCopy.durationNote}</p>
@@ -207,42 +189,42 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
                 <div className="flex items-start">
                   <FiMapPin className="mt-1 mr-3 text-blue-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Departure</h4>
-                    <p className="text-gray-600">San Antonio Port, Ibiza</p>
+                    <h4 className="font-semibold text-gray-800">{ui.departureLabel}</h4>
+                    <p className="text-gray-600">{ui.departureValue}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <FiUsers className="mt-1 mr-3 text-blue-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Capacity</h4>
-                    <p className="text-gray-600">Up to 35 passengers</p>
+                    <h4 className="font-semibold text-gray-800">{ui.capacityLabel}</h4>
+                    <p className="text-gray-600">{ui.capacityValue}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <GiPartyPopper className="mt-1 mr-3 text-blue-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Season</h4>
-                    <p className="text-gray-600">May to October</p>
+                    <h4 className="font-semibold text-gray-800">{ui.seasonLabel}</h4>
+                    <p className="text-gray-600">{ui.seasonValue}</p>
                   </div>
                 </div>
                 <div className="border-t border-gray-100 pt-4 mt-6">
                   <div className="flex justify-between items-end mb-4">
                     <div>
-                      <span className="block text-sm text-gray-500">Price per person</span>
+                      <span className="block text-sm text-gray-500">{ui.priceLabel}</span>
                       <span className="text-3xl font-bold text-gray-900">€80</span>
                     </div>
                     <div className="text-right">
-                      <span className="block text-sm text-gray-500">Children (4-12)</span>
+                      <span className="block text-sm text-gray-500">{ui.childrenPriceLabel}</span>
                       <span className="text-xl font-semibold text-gray-700">€45</span>
                     </div>
                   </div>
                   <Link href="#booking-widget" className="block w-full">
                     <span className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow transition duration-300">
-                      Book This Trip
+                      {ui.bookThis}
                     </span>
                   </Link>
                   <p className="text-center text-sm text-gray-500 mt-3">
-                    Limited spaces available daily
+                    {ui.limited}
                   </p>
                 </div>
               </div>
@@ -252,13 +234,13 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
 
         {/* Highlights Section */}
         <div className="mb-20">
-          <TripHighlights items={tripHighlights} title="What Makes This Trip Special" />
+          <TripHighlights items={tripHighlights} title={ui.highlightsTitle} />
         </div>
 
        
         {/* FAQs Section */}
         <div className="mb-20">
-          <FAQ items={tripFAQs} title="Day Trip FAQs" />
+          <FAQ items={tripFAQs} title={ui.faqTitle} />
         </div>
 
         {/* Direct Booking Section */}
@@ -271,7 +253,7 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               transition={{ duration: 0.5 }}
               className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8"
             >
-              Reserve Your <span className="text-blue-600">Day Trip</span> Now
+              {ui.reservePrefix} <span className="text-blue-600">{ui.reserveAccent}</span>
             </motion.h2>
             
             {/* Booking Trust Badges */}
@@ -284,43 +266,39 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-4">Booking Guarantees</h3>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-4">{booking.guaranteesTitle}</h3>
                   <ul className="space-y-3 text-gray-600">
                     {[
-                      "Quick and easy reservation",
-                      "Instant confirmation",
-                      BOOKING_GUARANTEE_SHARED_CANCELLATION,
-                      "All-inclusive experiences",
-                      "Expert guides and personalized attention",
-                      "Partial online payment (20€ per person to reserve), the rest is paid onboard on the day of the trip."
-                    ].map((item, index) => {
-                      const isPartialPayment = item.startsWith("Partial online payment");
-                      return (
+                      booking.quickReservation,
+                      booking.instantConfirmation,
+                      booking.cancellation,
+                      booking.allInclusive,
+                      booking.expertGuides,
+                    ].map((item, index) => (
                         <motion.li
                           key={index}
                           className="flex items-start"
                         >
                           <span className="flex-shrink-0 h-5 w-5 text-green-500 mr-2">✓</span>
-                          {isPartialPayment ? (
-                            <span className="text-gray-700">
-                              <strong className="font-semibold">Partial online payment</strong>
-                              <span className="text-sm text-gray-500 ml-1">(20€ per person to reserve), the rest is paid onboard on the day of the trip.</span>
-                            </span>
-                          ) : (
-                            <span className="text-gray-700">{item}</span>
-                          )}
+                          <span className="text-gray-700">{item}</span>
                         </motion.li>
-                      );
-                    })}
+                    ))}
+                    <motion.li className="flex items-start">
+                      <span className="flex-shrink-0 h-5 w-5 text-green-500 mr-2">✓</span>
+                      <span className="text-gray-700">
+                        <strong className="font-semibold">{booking.partialPaymentStrong}</strong>
+                        <span className="text-sm text-gray-500 ml-1">{booking.partialPaymentRest}</span>
+                      </span>
+                    </motion.li>
                   </ul>
                 </div>
                 <div className="p-6 border-t border-gray-200 md:border-t-0 md:border-l">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-4">Payment Methods</h3>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-4">{booking.paymentMethodsTitle}</h3>
                   <div className="bg-gray-100 p-4 rounded-lg text-sm text-gray-700">
-                    <p className="font-medium mb-1">Secure payment through major credit cards, Apple Pay, and Google Pay.</p>
-                    <p>All transactions are securely processed by Stripe.</p>
+                    <p className="font-medium mb-1">{booking.securePayment}</p>
+                    <p>{booking.stripeProcessed}</p>
                     <div className="mt-3 flex justify-center">
-                      <Image src="/images/cards.webp" alt="Payment methods accepted" width={280} height={40} className="object-contain" />
+                      <Image src="/images/cards.webp" alt={booking.cardsAlt} width={280} height={40} className="object-contain" />
                     </div>
                   </div>
                 </div>
@@ -337,19 +315,19 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
             >
               {/* Age Information */}
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold text-gray-800 mb-2">Age Groups & Pricing</h4>
+                <h4 className="font-semibold text-gray-800 mb-2">{booking.ageTitle}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-blue-500 rounded-full mr-2"></span>
-                    <span><strong>Adults:</strong> €80 per person</span>
+                    <span><strong>{booking.adults}</strong> €80</span>
                   </div>
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-                    <span><strong>Children (6-12 years):</strong> €45</span>
+                    <span><strong>{booking.children}</strong> €45</span>
                   </div>
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                    <span><strong>Infants (0-5 years):</strong> Free</span>
+                    <span><strong>{booking.infants}</strong> {booking.freeLabel}</span>
                   </div>
                 </div>
               </div>
@@ -364,15 +342,15 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
                 customProperties={{
                   displayBillingTerm: true,
                   showQuantity: true,
-                  quantity: "Guests",
+                  quantity: booking.guestsLabel,
                   titleVariant: "Modern",
-                  bookNow: "BOOK DAY TRIP",
-                  confirmReservationAndPay: "CONFIRM & PAY",
-                  selectExperienceLabel: "Day Experience",
-                  addonsLabel: "Add-ons",
-                  childrenAge: "6 to 12 Years",
-                  infantAge: "0 to 6 Years",
-                  depositObservation: SHARED_MIXED_DEPOSIT_OBSERVATION,
+                  bookNow: ui.bookNow,
+                  confirmReservationAndPay: booking.confirmPay,
+                  selectExperienceLabel: ui.experienceLabel,
+                  addonsLabel: booking.addons,
+                  childrenAge: booking.childrenAge,
+                  infantAge: booking.infantAge,
+                  depositObservation: booking.depositObservation,
                 }}
               />
             </motion.div>
@@ -390,10 +368,10 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
                 </div>
                 <div className="ml-3">
                   <p className="text-sm md:text-base text-yellow-800">
-                    <span className="font-medium">Looking for a magical evening experience?</span> Don't miss our popular{' '}
-                    <Link href="/boat-trips/sunset-trip" className="font-bold underline text-yellow-900 hover:text-yellow-600 transition-colors">
-                      Sunset Boat Trip
-                    </Link> — experience Ibiza's legendary sunset from the sea with unlimited drinks and Spanish tapas!
+                    <span className="font-medium">{ui.crossLead}</span>{' '}
+                    <Link href={ui.crossHref} className="font-bold underline text-yellow-900 hover:text-yellow-600 transition-colors">
+                      {ui.crossLink}
+                    </Link>{' '}{ui.crossRest}
                   </p>
                 </div>
               </div>
@@ -409,14 +387,14 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
         <div className="bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl overflow-hidden shadow-xl my-12">
           <div className="relative px-6 py-16 md:p-12 text-white text-center md:text-left md:flex items-center justify-between">
             <div className="md:max-w-xl mb-8 md:mb-0">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready for an Unforgettable Day?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">{ui.ctaTitle}</h2>
               <p className="text-blue-100 text-lg">
-                Book your spot now and experience the magic of Ibiza from the sea.
+                {ui.ctaText}
               </p>
             </div>
             <Link href="#booking-widget">
               <span className="inline-block bg-white text-blue-600 hover:bg-blue-50 font-bold py-3 px-8 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
-                Book Your Adventure
+                {ui.ctaButton}
               </span>
             </Link>
           </div>
@@ -434,10 +412,10 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Explore More <span className="text-blue-600">Ibiza Adventures</span>
+              {ui.relatedTitle} <span className="text-blue-600">{ui.relatedAccent}</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Discover other amazing boat experiences we offer around the beautiful island of Ibiza
+              {ui.relatedIntro}
             </p>
           </motion.div>
 
@@ -454,10 +432,10 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               >
                 <div className="flex items-center mb-4">
                   <FiSun className="w-6 h-6 mr-3" />
-                  <h3 className="text-xl font-bold">Sunset Boat Trip</h3>
+                  <h3 className="text-xl font-bold">{ui.cards[0].title}</h3>
                 </div>
-                <p className="mb-4 opacity-90">Experience Ibiza's legendary sunsets from the sea with our magical evening cruise.</p>
-                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">Same price: €80</span>
+                <p className="mb-4 opacity-90">{ui.cards[0].text}</p>
+                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">{ui.cards[0].badge}</span>
               </Link>
             </motion.div>
 
@@ -473,10 +451,10 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               >
                 <div className="flex items-center mb-4">
                   <FiAnchor className="w-6 h-6 mr-3" />
-                  <h3 className="text-xl font-bold">Private Charter</h3>
+                  <h3 className="text-xl font-bold">{ui.cards[1].title}</h3>
                 </div>
-                <p className="mb-4 opacity-90">Enjoy an exclusive boat experience tailored just for you and your group.</p>
-                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">From €1,350</span>
+                <p className="mb-4 opacity-90">{ui.cards[1].text}</p>
+                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">{ui.cards[1].badge}</span>
               </Link>
             </motion.div>
 
@@ -492,10 +470,10 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               >
                 <div className="flex items-center mb-4">
                   <FiUsers className="w-6 h-6 mr-3" />
-                  <h3 className="text-xl font-bold">Family Adventures</h3>
+                  <h3 className="text-xl font-bold">{ui.cards[2].title}</h3>
                 </div>
-                <p className="mb-4 opacity-90">Perfect family-friendly boat trips designed for all ages with safety first.</p>
-                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">Kids discounts</span>
+                <p className="mb-4 opacity-90">{ui.cards[2].text}</p>
+                <span className="text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">{ui.cards[2].badge}</span>
               </Link>
             </motion.div>
           </div>
@@ -511,7 +489,7 @@ export default function DayTripClientPage({}: DayTripClientPageProps) {
               href="/boat-trips"
               className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300"
             >
-              View All Boat Trips
+              {ui.viewAll}
             </Link>
           </motion.div>
         </div>

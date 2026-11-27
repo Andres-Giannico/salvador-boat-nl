@@ -2,17 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import { enPageMetadata } from '@/lib/page-meta';
+import { staticPageMetadata } from '@/lib/page-copy/static-seo';
 import { buildBlogPostingSchema } from '@/lib/blog-schema';
+import { getBlogPost } from '@/content/blog/posts';
+import { getSiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
-  title: 'Romantic Boat Charters in Ibiza: Discover Love at Sea',
-  description:
-    'Create unforgettable romantic memories with private boat charters in Ibiza. Perfect for proposals, anniversaries, and intimate escapes. Book your romantic cruise today.',
-  path: '/blog/discover-love-at-sea',
-  keywords:
-    'romantic boat charter Ibiza, romantic cruise Ibiza, proposal boat trip, anniversary celebration, couples boat trip, private romantic charter',
-});
+export const metadata = staticPageMetadata('blog-love', '/blog/discover-love-at-sea');
+
+const lovePost = getBlogPost('discover-love-at-sea', getSiteLocale());
 
 const blogSchema = buildBlogPostingSchema({
   title: 'Romantic Boat Charters in Ibiza: Discover Love at Sea',
@@ -58,7 +55,8 @@ export default function DiscoverLoveAtSeaPage() {
 
         <header className="mb-8">
           <time className="text-sm text-gray-500">February 14, 2024</time>
-          <h1 className="mt-2 text-4xl font-bold text-gray-900">Romantic Boat Charters in Ibiza: Discover Love at Sea</h1>
+          <h1 className="mt-2 text-4xl font-bold text-gray-900">{lovePost?.title}</h1>
+          <p className="mt-4 text-lg text-gray-600">{lovePost?.lead}</p>
         </header>
 
         <div className="prose prose-lg max-w-none">

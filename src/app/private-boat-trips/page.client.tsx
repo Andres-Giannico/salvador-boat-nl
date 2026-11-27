@@ -17,7 +17,9 @@ import WhatsIncluded from '@/components/trips/WhatsIncluded';
 import PerfectForCard from '@/components/trips/PerfectForCard';
 import WhyChooseUsCard from '@/components/trips/WhyChooseUsCard';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import { PRIVATE_CHARTER_DEPOSIT_OBSERVATION } from '@/lib/booking-deposit-policy';
+import { getPrivateCharterDepositObservation } from '@/lib/booking-deposit-policy';
+import { getPrivateCharterUi } from '@/lib/page-copy/private-charter';
+import { getClientSiteLocale } from '@/lib/site-locale';
 import {
   mergeTurboBookingCustomProperties,
   TURBNB_WIDGET_CSS,
@@ -158,6 +160,7 @@ const includedItems = [
 
 // --- Componente Principal de la Página Cliente ---
 export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTripsClientPageProps) {
+  const ui = getPrivateCharterUi(getClientSiteLocale());
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [showDirectWidget, setShowDirectWidget] = useState(false);
@@ -259,7 +262,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
               "confirmReservationAndPay": "PAY CONFIRMATION DEPOSIT OF ",
               "selectExperienceLabel": "Select Charter Option",
               "addonsLabel": "Optional Upgrades (e.g., Extra Hours)", // Updated label, ensure 'Extra Hour' is an add-on in Turbnb backend
-              "depositObservation": PRIVATE_CHARTER_DEPOSIT_OBSERVATION
+              "depositObservation": getPrivateCharterDepositObservation(getClientSiteLocale())
 
             }),
           });
@@ -305,7 +308,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                       "confirmReservationAndPay": "CONFIRM & PAY",
                       "selectExperienceLabel": "Select Experience",
                       "addonsLabel": "Add-ons",
-                      "depositObservation": PRIVATE_CHARTER_DEPOSIT_OBSERVATION
+                      "depositObservation": getPrivateCharterDepositObservation(getClientSiteLocale())
                     }),
                    });
                    console.log('TurboBooking widget initialized directly in page on script load');
@@ -427,14 +430,14 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
               </motion.div>
               
               <span className="relative z-10 block">
-                <span className="block">Your Exclusive Ibiza</span>
+                <span className="block">{ui.heroLine1}</span>
                 <motion.span 
                   className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-300"
                   variants={floatingAnimation}
                   initial="initial"
                   animate="animate"
                 >
-                  Private Boat Charter
+                  {ui.heroLine2}
                 </motion.span>
               </span>
             </motion.h1>
@@ -445,7 +448,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.6 }}
             >
-              Unforgettable moments, unparalleled freedom, and tailored luxury on the Mediterranean.
+              {ui.heroSubtitle}
             </motion.p>
             
             {/* Badges */}
@@ -531,7 +534,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-2xl md:text-3xl font-bold text-gray-800">Book Your Private Charter</h2>
+                  <h2 className="text-2xl md:text-3xl font-bold text-gray-800">{ui.bookTitle}</h2>
                   <button 
                     onClick={() => setShowDirectWidget(false)}
                     className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
@@ -614,14 +617,14 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 </div>
                 
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6 relative">
-                  Your Private <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Oasis at Sea</span>
+                  {ui.oasisPrefix} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">{ui.oasisAccent}</span>
                 </h2>
                 <div className="prose prose-lg text-gray-600 max-w-none">
                   <p className="leading-relaxed">
-                    Escape the ordinary and elevate your Ibiza holiday with unparalleled freedom and luxury. A private charter aboard the historic Salvador offers an exclusive gateway to the island&apos;s hidden gems. Imagine cruising turquoise waters, discovering secluded coves inaccessible by land, and creating lasting memories – all tailored to your desires, shared only with your chosen ones.
+                    {ui.body1}
                   </p>
                   <p className="leading-relaxed">
-                    Whether celebrating a milestone, seeking quality family time, impressing clients, or simply indulging in a perfect day at sea, our private charter is the definitive way to experience the magic of Ibiza. We handle the details; you soak in the Mediterranean bliss.
+                    {ui.body2}
                   </p>
                 </div>
               </motion.section>
@@ -773,9 +776,9 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
           </div>
           <div className="container mx-auto px-6 relative z-10">
             <div className="max-w-3xl mx-auto text-center text-white">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Set Sail on Your Perfect Ibiza Experience?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">{ui.ctaTitle}</h2>
               <p className="text-lg opacity-90 mb-8">
-                Charter the elegant Salvador boat and create unforgettable memories with your group
+                {ui.ctaText}
               </p>
               <motion.button
                 id="cta-book-button"
@@ -784,7 +787,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                 whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -12px rgba(0, 0, 0, 0.2)" }}
                 whileTap={{ scale: 0.98 }}
               >
-                Reserve Your Charter Now
+                {ui.ctaButton}
               </motion.button>
             </div>
           </div>
@@ -808,7 +811,7 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
               "confirmReservationAndPay": "CONFIRM & PAY",
               "selectExperienceLabel": "Select Experience",
               "addonsLabel": "Add-ons",
-              "depositObservation": PRIVATE_CHARTER_DEPOSIT_OBSERVATION
+              "depositObservation": getPrivateCharterDepositObservation(getClientSiteLocale())
             }} // Propiedades customizadas según usuario
           />
         )}

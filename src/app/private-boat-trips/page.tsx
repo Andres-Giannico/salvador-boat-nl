@@ -1,18 +1,20 @@
 import Script from 'next/script';
 import PrivateBoatTripsClientPage from './page.client';
 import { FiUsers, FiGift, FiStar, FiCamera, FiCalendar, FiHelpCircle, FiBriefcase } from 'react-icons/fi';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
 import { buildProductSchema } from '@/lib/product-schema';
+import { getSiteLocale } from '@/lib/site-locale';
+import { getPrivateCharterSeo } from '@/lib/page-copy/private-charter';
 
-export const metadata = enPageMetadata({
-  title: 'Private Boat Trips Ibiza - Your Exclusive Salvador Experience',
-  description: '🛥️ Exclusive private boat charter in Ibiza! Up to 35 guests, customized routes, premium service & all-inclusive luxury. From €1,350 - Book your dream trip!',
+const locale = getSiteLocale();
+const privateSeo = getPrivateCharterSeo(locale);
+
+export const metadata = pageMetadata({
+  ...privateSeo,
   path: '/private-boat-trips',
-  keywords: 'private boat trips ibiza, private boat tour ibiza, event boat, ibiza private boat trips, private boat charter ibiza, exclusive boat tour',
-  ogTitle: 'Private Boat Trips Ibiza - Exclusive Salvador Experience',
-  ogDescription: '🛥️ Exclusive private boat charter in Ibiza! Up to 35 guests, customized routes, premium service & all-inclusive luxury.',
   ogImage: '/images/optimized/salvador-ibiza-cala-comte-wide-aerial-view.webp',
   ogImageAlt: 'Aerial drone view of the Salvador Ibiza boat during a private trip in Cala Comte.',
+  locale,
 });
 
 const getIconName = (icon: typeof FiUsers): string => {
@@ -42,9 +44,8 @@ const perfectForItems = [
 
 export default async function PrivateBoatTripsPage() {
   const productSchema = await buildProductSchema({
-    name: "Private Boat Trips Ibiza by Salvador",
-    description:
-      "Exclusive private boat trips in Ibiza for up to 35 guests. Includes captain, open bar, snacks, and water sports like paddleboarding and snorkeling.",
+    name: privateSeo.title,
+    description: privateSeo.description,
     path: "/private-boat-trips",
     price: "1350",
     image: "/images/optimized/salvador-ibiza-cala-comte-wide-aerial-view.webp",

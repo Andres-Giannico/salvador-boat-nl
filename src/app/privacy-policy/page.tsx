@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
 import { getSiteUrl, getSpanishSiteUrl } from '@/config/site';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
+import { getStaticPageSeo } from '@/lib/page-copy/static-seo';
+import { getSiteLocale } from '@/lib/site-locale';
 
-const title = "Privacy Policy";
-const description = "Learn about how Salvador Ibiza handles your personal data in compliance with data protection regulations.";
+const privacyLocale = getSiteLocale();
+const privacySeo = getStaticPageSeo('privacy', privacyLocale);
+const title = privacySeo.title;
+const description = privacySeo.description;
 
 export const metadata: Metadata = {
-  ...enPageMetadata({
+  ...pageMetadata({
     title,
     description,
     path: '/privacy-policy',
+    locale: privacyLocale,
   }),
   twitter: {
     card: 'summary',

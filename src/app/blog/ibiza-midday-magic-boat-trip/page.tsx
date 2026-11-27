@@ -2,21 +2,21 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
-import { enPageMetadata } from '@/lib/page-meta'
+import { pageMetadata } from '@/lib/page-meta'
+import { getStaticPageSeo } from '@/lib/page-copy/static-seo'
 import { buildBlogPostingSchema } from '@/lib/blog-schema'
+import { getBlogPost } from '@/content/blog/posts'
+import { getSiteLocale } from '@/lib/site-locale'
 
-const metaBase = enPageMetadata({
-  title: "Ibiza's Midday Magic: The Unforgettable Day Trip",
-  description:
-    "Discover why a midday boat trip in Ibiza offers a unique and magical experience. Sunshine, crystal clear waters, and vibrant energy await you.",
+const middayLocale = getSiteLocale()
+const metaBase = pageMetadata({
+  ...getStaticPageSeo('blog-midday', middayLocale),
   path: '/blog/ibiza-midday-magic-boat-trip',
-  keywords:
-    'Ibiza day boat trip, midday boat tour Ibiza, best daytime excursions Ibiza, Salvador Ibiza blog, Ibiza boat activities',
-  ogTitle: "Ibiza's Midday Magic: The Unforgettable Day Trip",
-  ogDescription: 'Explore the unique charm of a daytime boat adventure in Ibiza with Salvador.',
+  locale: middayLocale,
   ogImage: '/images/blog/midday-magic-placeholder.webp',
   ogImageAlt: 'Enjoying a sunny midday boat trip in Ibiza',
 })
+const middayPost = getBlogPost('ibiza-midday-magic-boat-trip', middayLocale)
 
 export const metadata: Metadata = {
   ...metaBase,
@@ -73,8 +73,9 @@ export default function MiddayMagicBoatTripPage() {
       <header className="mb-10 text-center">
         <time dateTime="2024-05-28" className="text-sm text-gray-500 mb-2 block">May 28, 2024</time> {/* Fecha actual como ejemplo */}
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-          Ibiza's Midday Magic: <br className="hidden md:block" />Why a Day Trip is an Unforgettable Experience
+          {middayPost?.title}
         </h1>
+        <p className="mt-4 text-lg text-gray-600">{middayPost?.lead}</p>
       </header>
 
       <div className="prose prose-lg lg:prose-xl max-w-none text-gray-700 leading-relaxed">

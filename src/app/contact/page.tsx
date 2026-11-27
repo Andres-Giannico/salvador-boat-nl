@@ -1,12 +1,7 @@
 import ContactClientPage from './page.client';
-import { enPageMetadata } from '@/lib/page-meta';
+import { staticPageMetadata } from '@/lib/page-copy/static-seo';
 
-export const metadata = enPageMetadata({
-  title: 'Contact',
-  description:
-    'Get in touch with Salvador Boat Ibiza. Find our location at San Antonio Port, contact numbers, and directions to our meeting point.',
-  path: '/contact',
-});
+export const metadata = staticPageMetadata('contact', '/contact');
 
 export default function ContactPage() {
   return <ContactClientPage />;

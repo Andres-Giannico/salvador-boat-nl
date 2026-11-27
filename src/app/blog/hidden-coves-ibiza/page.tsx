@@ -2,18 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import { enPageMetadata } from '@/lib/page-meta'
+import { staticPageMetadata } from '@/lib/page-copy/static-seo'
 import { buildBlogPostingSchema } from '@/lib/blog-schema'
+import { getBlogPost } from '@/content/blog/posts'
+import { getSiteLocale } from '@/lib/site-locale'
 
-export const metadata = enPageMetadata({
-  title:
-    "Hidden Coves of Ibiza: Discover the Island's Best-Kept Secrets by Boat",
-  description:
-    "Explore Ibiza's secret hidden coves and secluded beaches only accessible by boat. Discover untouched natural beauty with Salvador Ibiza boat trips.",
-  path: '/blog/hidden-coves-ibiza',
-  keywords:
-    'hidden coves Ibiza, secret beaches Ibiza, secluded coves, boat accessible beaches, Ibiza hidden gems, private swimming spots',
-})
+export const metadata = staticPageMetadata('blog-coves', '/blog/hidden-coves-ibiza')
+const covesPost = getBlogPost('hidden-coves-ibiza', getSiteLocale())
 
 const blogSchema = buildBlogPostingSchema({
   title: "Hidden Coves of Ibiza: Discover the Island's Best-Kept Secrets by Boat",
@@ -59,7 +54,8 @@ export default function HiddenCovesPage() {
 
         <header className="mb-8">
           <time className="text-sm text-gray-500">February 25, 2024</time>
-          <h1 className="mt-2 text-4xl font-bold text-gray-900">Hidden Coves of Ibiza: Discover the Island's Best-Kept Secrets by Boat</h1>
+          <h1 className="mt-2 text-4xl font-bold text-gray-900">{covesPost?.title}</h1>
+          <p className="mt-4 text-lg text-gray-600">{covesPost?.lead}</p>
         </header>
 
         <div className="prose prose-lg max-w-none">

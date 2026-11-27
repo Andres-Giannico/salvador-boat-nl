@@ -1,12 +1,7 @@
 import BookNowClientPage from './page.client';
-import { enPageMetadata } from '@/lib/page-meta';
+import { staticPageMetadata } from '@/lib/page-copy/static-seo';
 
-export const metadata = enPageMetadata({
-  title: 'Book Your Ibiza Boat Trip',
-  description:
-    'Book your private charter or shared boat trip (Day or Sunset) easily online. Choose your perfect Ibiza experience with Salvador Ibiza.',
-  path: '/book-now',
-});
+export const metadata = staticPageMetadata('book-now', '/book-now');
 
 export default function BookNowPage() {
   return <BookNowClientPage />;

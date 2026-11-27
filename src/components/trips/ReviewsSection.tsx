@@ -3,9 +3,12 @@
 import { motion } from 'framer-motion';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
+import { getFooterCopy } from '@/lib/page-copy/footer';
+import { getClientSiteLocale } from '@/lib/site-locale';
 
 export default function ReviewsSection() {
   const [widgetError, setWidgetError] = useState(false);
+  const reviews = getFooterCopy(getClientSiteLocale());
 
   useEffect(() => {
     // Listen for widget initialization errors
@@ -45,6 +48,8 @@ export default function ReviewsSection() {
   return (
     <section className="py-12 md:py-20 bg-gradient-to-b from-white via-blue-50/30 to-white">
       <div className="container mx-auto px-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-2">{reviews.reviewsTitle}</h2>
+        <p className="text-center text-sm text-gray-500 mb-6">{reviews.reviewsNote}</p>
         <Script 
           src="https://static.elfsight.com/platform/platform.js" 
           strategy="lazyOnload"

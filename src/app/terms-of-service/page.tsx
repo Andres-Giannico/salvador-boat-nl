@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getSiteUrl, getSpanishSiteUrl } from '@/config/site';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
+import { getStaticPageSeo } from '@/lib/page-copy/static-seo';
 import { getSiteLocale, type SiteLocale } from '@/lib/site-locale';
 
 function termsLastUpdatedLabel(locale: SiteLocale): string {
@@ -16,14 +17,17 @@ function termsLastUpdatedLabel(locale: SiteLocale): string {
   }
 }
 
-const title = "Terms of Service";
-const description = "Read the terms and conditions for using the Salvador Ibiza website and services, including information on intellectual property, liability, and user conduct.";
+const termsLocale = getSiteLocale();
+const termsSeo = getStaticPageSeo('terms', termsLocale);
+const title = termsSeo.title;
+const description = termsSeo.description;
 
 export const metadata: Metadata = {
-  ...enPageMetadata({
+  ...pageMetadata({
     title,
     description,
     path: '/terms-of-service',
+    locale: termsLocale,
   }),
   twitter: {
     card: 'summary',

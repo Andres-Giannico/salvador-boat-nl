@@ -2,19 +2,21 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import { enPageMetadata } from '@/lib/page-meta'
+import { pageMetadata } from '@/lib/page-meta'
+import { getStaticPageSeo } from '@/lib/page-copy/static-seo'
 import { buildBlogPostingSchema } from '@/lib/blog-schema'
+import { getBlogPost } from '@/content/blog/posts'
+import { getSiteLocale } from '@/lib/site-locale'
 
-export const metadata = enPageMetadata({
-  title: 'Sunset Sailing in Ibiza: A Magical End to a Perfect Day',
-  description:
-    'Experience the magic of Ibiza\'s legendary sunsets from the best viewpoint - aboard our luxury yacht. Book your sunset sailing adventure today.',
+const sunsetBlogLocale = getSiteLocale()
+export const metadata = pageMetadata({
+  ...getStaticPageSeo('blog-sunset', sunsetBlogLocale),
   path: '/blog/sunset-sailing-ibiza',
-  keywords:
-    'sunset sailing Ibiza, sunset cruise Ibiza, sunset boat trip, golden hour cruise, Ibiza sunset experience, luxury yacht sunset',
+  locale: sunsetBlogLocale,
   ogImage: '/images/optimized/sunset-sailing-cruise-ibiza.webp',
   ogImageAlt: 'Sunset Sailing in Ibiza - Magical golden hour cruise',
 })
+const sunsetPost = getBlogPost('sunset-sailing-ibiza', sunsetBlogLocale)
 
 const blogSchema = buildBlogPostingSchema({
   title: 'Sunset Sailing in Ibiza: A Magical End to a Perfect Day',
@@ -60,7 +62,8 @@ export default function SunsetSailingPage() {
 
         <header className="mb-8">
           <time className="text-sm text-gray-500">February 20, 2024</time>
-          <h1 className="mt-2 text-4xl font-bold text-gray-900">Sunset Sailing in Ibiza: A Magical End to a Perfect Day</h1>
+          <h1 className="mt-2 text-4xl font-bold text-gray-900">{sunsetPost?.title}</h1>
+          <p className="mt-4 text-lg text-gray-600">{sunsetPost?.lead}</p>
         </header>
 
         <div className="prose prose-lg max-w-none">

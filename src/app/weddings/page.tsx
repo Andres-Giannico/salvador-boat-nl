@@ -1,14 +1,16 @@
 import WeddingsClientPage from './page.client';
 import { getSiteUrl } from '@/config/site';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
+import { getStaticPageSeo } from '@/lib/page-copy/static-seo';
+import { getSiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
-  title: 'Ibiza Boat Weddings | Unforgettable Ceremonies at Sea',
-  description: '💒 Dream wedding at sea in Ibiza! Intimate ceremonies aboard our traditional boat with stunning sunsets, all-inclusive packages from €1,500. Book your perfect day!',
+const weddingLocale = getSiteLocale();
+const weddingSeo = getStaticPageSeo('weddings', weddingLocale);
+
+export const metadata = pageMetadata({
+  ...weddingSeo,
   path: '/weddings',
-  keywords: 'Ibiza wedding, boat wedding, sea wedding ceremony, romantic wedding Ibiza, elopement Ibiza, wedding packages, intimate wedding, sunset wedding, luxury boat charter, Salvador Ibiza, wedding at sea, destination wedding',
-  ogTitle: 'Ibiza Boat Weddings | Dream Ceremonies at Sea',
-  ogDescription: '💒 Create your perfect wedding at sea in Ibiza! Intimate ceremonies with stunning sunsets and all-inclusive packages.',
+  locale: weddingLocale,
   ogImage: '/images/boat/private-new/tapasycavapopabarco_1.webp',
   ogImageAlt: 'Elegant wedding setup with champagne and catering on Salvador Ibiza boat',
 });

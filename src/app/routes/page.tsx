@@ -3,15 +3,9 @@ import { JsonLd } from 'react-schemaorg';
 import RoutesClientPage from './page.client'; // Import the new client component
 import { FiMapPin, FiAnchor, FiCompass } from 'react-icons/fi'; // Keep icons needed for data
 import { GiWaterSplash, GiFamilyHouse } from 'react-icons/gi'; // Keep icons needed for data
-import { enPageMetadata } from '@/lib/page-meta';
+import { staticPageMetadata } from '@/lib/page-copy/static-seo';
 
-// Metadata for the page (can be moved to page.tsx if refactored to Server Component)
-export const metadata = enPageMetadata({
-  title: 'Our Boat Routes - Explore Ibiza\'s West & North Coasts',
-  description:
-    'Discover Salvador Ibiza\'s stunning West Coast (Cala Conta) and North Coast (Sa Foradada) boat routes departing from San Antonio. Captain chooses best route daily.',
-  path: '/routes',
-});
+export const metadata = staticPageMetadata('routes', '/routes');
 
 // Data for route stops
 const westStopsData = [

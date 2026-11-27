@@ -16,7 +16,8 @@ import FAQ from '@/components/trips/FAQ';
 import TurbnbWidget from '@/components/booking/TurbnbWidget';
 import { getSunsetTripHeroCopy, getSunsetTripFaqs } from '@/lib/seo-i18n';
 import { getSunsetTripSidebarSchedule } from '@/lib/trip-schedule-copy';
-import { BOOKING_GUARANTEE_SHARED_CANCELLATION } from '@/lib/booking-deposit-policy';
+import { getSunsetTripUi } from '@/lib/page-copy/trip-ui';
+import { getSharedBookingUi } from '@/lib/page-copy/shared-booking';
 import { getClientSiteLocale } from '@/lib/site-locale';
 
 // Trip image gallery - Extended
@@ -37,27 +38,11 @@ const images = [
 ];
 
 // Trip highlights - Removed Optional Photographer
-const tripHighlights = [
-  {
-    icon: <FiSunset className="w-6 h-6 text-orange-600" />,
-    title: "Iconic Sunset Cruise",
-    description: "Witness Ibiza's legendary sunset from the prime position - in front of Café Mambo & Café del Mar."
-  },
-  {
-    icon: <FiCompass className="w-6 h-6 text-blue-600" />,
-    title: "Flexible Routes",
-    description: "Captain chooses the best route (North or West) based on weather for optimal sunset views."
-  },
-  {
-    icon: <GiSparklingSabre className="w-6 h-6 text-yellow-600" />,
-    title: "Premium Service",
-    description: "Unlimited drinks (cava included!), Spanish tapas, fresh fruit, and great music."
-  },
-  {
-    icon: <GiWaterSplash className="w-6 h-6 text-cyan-600" />,
-    title: "Optional Swim Stop",
-    description: "Depending on time and conditions, enjoy a swim, snorkel, or paddleboard session."
-  },
+const highlightIcons = [
+  <FiSunset key="sunset" className="w-6 h-6 text-orange-600" />,
+  <FiCompass key="routes" className="w-6 h-6 text-blue-600" />,
+  <GiSparklingSabre key="service" className="w-6 h-6 text-yellow-600" />,
+  <GiWaterSplash key="swim" className="w-6 h-6 text-cyan-600" />,
 ];
 
 // Trip-specific FAQs — locale-aware via seo-i18n
@@ -90,6 +75,13 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
   const heroCopy = getSunsetTripHeroCopy(locale);
   const tripFAQs = getSunsetTripFaqs(locale);
   const scheduleCopy = getSunsetTripSidebarSchedule(locale);
+  const ui = getSunsetTripUi(locale);
+  const booking = getSharedBookingUi(locale);
+  const tripHighlights = ui.highlights.map((item, index) => ({
+    icon: highlightIcons[index],
+    title: item.title,
+    description: item.description,
+  }));
 
   return (
     <div className="bg-gray-50">
@@ -142,15 +134,15 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
           >
             <motion.div variants={fadeInItem} className="flex items-center bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full shadow-md">
               <FiSunset className="mr-2 text-orange-400" />
-              <span>Iconic Sunset Views</span>
+              <span>{ui.hoursBadge}</span>
             </motion.div>
             <motion.div variants={fadeInItem} className="flex items-center bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full shadow-md">
               <FiMapPin className="mr-2 text-orange-400" />
-              <span>Café Mambo Viewpoint</span>
+              <span>{ui.placeBadge}</span>
             </motion.div>
             <motion.div variants={fadeInItem} className="flex items-center bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full shadow-md">
               <FiDollarSign className="mr-2 text-orange-400" />
-              <span>Drinks & Tapas Included</span>
+              <span>{ui.inclusiveBadge}</span>
             </motion.div>
           </motion.div>
           <Link href="#booking-widget">
@@ -160,7 +152,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
               // Larger button with icon
               className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600 text-white font-bold py-4 px-10 rounded-lg shadow-xl transition duration-300 transform hover:-translate-y-1"
             >
-              Book Your Sunset Experience <FiAnchor className="ml-1 w-5 h-5"/>
+              {ui.viewAvailability} <FiAnchor className="ml-1 w-5 h-5"/>
             </motion.span>
           </Link>
         </motion.div>
@@ -178,19 +170,13 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Celebrate the Ibiza Lifestyle</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">{ui.overviewTitle}</h2>
               <div className="prose prose-lg text-gray-600 mb-8 max-w-none">
-                <p>
-                  Join us aboard Salvador Ibiza for a <strong>magical evening at sea</strong>. Our Mixed Sunset Boat Tour offers the ultimate way to experience the iconic Ibizan sunset from the water, blending chilled-out vibes with stunning scenery.
-                </p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">Your Unforgettable Sunset Experience</h3>
-                <p>
-                  Depending on the day's conditions, our expert captain will chart the perfect course along Ibiza's famed coastline. We position our boat flawlessly in front of the legendary <strong>Café Mambo and Café del Mar</strong> for the grand finale. Toast with a glass of cava as the sun dips below the horizon, painting the sky in breathtaking colours.
-                </p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">More Than a Tour, It's an Experience</h3>
-                <p>
-                  This isn't just a boat trip; it's a <strong>celebration of the authentic Ibiza lifestyle</strong>. Perfect for couples, friends, and solo travelers, our tour is designed for those looking to connect, relax, and witness the true magic of the White Isle. Enjoy great music, a fantastic atmosphere, and our renowned <strong>all-inclusive open bar</strong>.
-                </p>
+                <p>{ui.p1}</p>
+                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">{ui.hCoast}</h3>
+                <p>{ui.pCoast}</p>
+                <h3 className="text-2xl font-bold text-gray-800 mt-8 mb-4">{ui.hInclusive}</h3>
+                <p>{ui.pInclusive}</p>
               </div>
             </motion.div>
 
@@ -204,7 +190,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
             >
               <TripGallery 
                 images={images} 
-                title="Sunset Moments Gallery" 
+                title={ui.galleryTitle} 
               />
             </motion.div>
           </div>
@@ -213,14 +199,14 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
           <div className="lg:col-span-1">
             <div className="sticky top-28 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
               <div className="bg-gradient-to-r from-orange-600 to-red-500 text-white p-6">
-                <h3 className="text-2xl font-bold mb-2">Trip Details</h3>
-                <p className="opacity-90">Authentic sunset experience</p>
+                <h3 className="text-2xl font-bold mb-2">{ui.sidebarTitle}</h3>
+                <p className="opacity-90">{ui.sidebarSubtitle}</p>
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-start">
                   <FiClock className="mt-1 mr-3 text-orange-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Schedule</h4>
+                    <h4 className="font-semibold text-gray-800">{ui.durationLabel}</h4>
                     <p className="text-gray-600">{scheduleCopy.durationMain}</p>
                     <p className="text-sm text-gray-600 mt-1">{scheduleCopy.durationEstimate}</p>
                     <p className="text-xs text-gray-500 mt-1.5">{scheduleCopy.durationNote}</p>
@@ -229,39 +215,39 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                 <div className="flex items-start">
                   <FiMapPin className="mt-1 mr-3 text-orange-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Departure</h4>
-                    <p className="text-gray-600">San Antonio Port, Ibiza</p>
+                    <h4 className="font-semibold text-gray-800">{ui.departureLabel}</h4>
+                    <p className="text-gray-600">{ui.departureValue}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <FiUsers className="mt-1 mr-3 text-orange-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Capacity</h4>
-                    <p className="text-gray-600">Up to 35 passengers</p>
+                    <h4 className="font-semibold text-gray-800">{ui.capacityLabel}</h4>
+                    <p className="text-gray-600">{ui.capacityValue}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <GiSparklingSabre className="mt-1 mr-3 text-orange-600 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Included</h4>
-                    <p className="text-gray-600">Drinks, Tapas, Music, Activities*</p>
-                     <p className="text-xs text-gray-500">*Water activities weather permitting</p>
+                    <h4 className="font-semibold text-gray-800">{ui.seasonLabel}</h4>
+                    <p className="text-gray-600">{ui.inclusiveBadge}</p>
+                     <p className="text-xs text-gray-500">{ui.seasonValue}</p>
                   </div>
                 </div>
                 <div className="border-t border-gray-100 pt-4 mt-6">
                   <div className="flex justify-between items-end mb-4">
                     <div>
-                      <span className="block text-sm text-gray-500">Price per person</span>
+                      <span className="block text-sm text-gray-500">{ui.priceLabel}</span>
                       <span className="text-3xl font-bold text-gray-900">€80</span>
                     </div>
                   </div>
                   <Link href="#booking-widget" className="block w-full">
                     <span className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg shadow transition duration-300">
-                      Book This Experience
+                      {ui.bookThis}
                     </span>
                   </Link>
                   <p className="text-center text-sm text-gray-500 mt-3">
-                    Feel the real magic of Ibiza!
+                    {ui.limited}
                   </p>
                 </div>
               </div>
@@ -271,12 +257,12 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
 
         {/* Highlights Section */}
         <div className="mb-20">
-          <TripHighlights items={tripHighlights} title="What Makes This Evening Special" />
+          <TripHighlights items={tripHighlights} title={ui.highlightsTitle} />
         </div>
 
         {/* FAQs Section */}
         <div className="mb-20">
-          <FAQ items={tripFAQs} title="Sunset Tour FAQs" />
+          <FAQ items={tripFAQs} title={ui.faqTitle} />
         </div>
 
         {/* Direct Booking Section */}
@@ -289,7 +275,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
               transition={{ duration: 0.5 }}
               className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8"
             >
-              Reserve Your <span className="text-orange-600">Sunset Tour</span> Now
+              {ui.reservePrefix} <span className="text-orange-600">{ui.reserveAccent}</span>
             </motion.h2>
             
             <motion.div 
@@ -308,7 +294,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                       </div>
-                      <span className="ml-3 text-gray-700">Quick and easy reservation.</span>
+                      <span className="ml-3 text-gray-700">{booking.quickReservation}</span>
                     </li>
                     <li className="flex items-start">
                       <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -316,7 +302,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                       </div>
-                      <span className="ml-3 text-gray-700">Instant confirmation.</span>
+                      <span className="ml-3 text-gray-700">{booking.instantConfirmation}</span>
                     </li>
                     <li className="flex items-start">
                       <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -324,7 +310,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                       </div>
-                      <span className="ml-3 text-gray-700">{BOOKING_GUARANTEE_SHARED_CANCELLATION}.</span>
+                      <span className="ml-3 text-gray-700">{booking.cancellation}</span>
                     </li>
                     <li className="flex items-start">
                       <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -332,7 +318,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                       </div>
-                      <span className="ml-3 text-gray-700">All-inclusive experiences.</span>
+                      <span className="ml-3 text-gray-700">{booking.allInclusive}</span>
                     </li>
                     <li className="flex items-start">
                       <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -340,7 +326,7 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                       </div>
-                      <span className="ml-3 text-gray-700">Expert guides and personalized attention.</span>
+                      <span className="ml-3 text-gray-700">{booking.expertGuides}</span>
                     </li>
                     <li className="flex items-start">
                       <div className="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -349,17 +335,17 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                         </svg>
                       </div>
                       <span className="ml-3 text-gray-700">
-                        <strong className="font-semibold">Partial online payment</strong>
-                        <span className="text-sm text-gray-500 ml-1">(20€ per person to reserve), the rest is paid onboard on the day of the trip.</span>
+                        <strong className="font-semibold">{booking.partialPaymentStrong}</strong>
+                        <span className="text-sm text-gray-500 ml-1">{booking.partialPaymentRest}</span>
                       </span>
                     </li>
                   </ul>
                 </div>
                 <div className="bg-gray-100 p-4 rounded-lg text-sm text-gray-700 w-full lg:w-1/4">
-                  <p className="font-medium mb-1">Secure payment through major credit cards, Apple Pay, and Google Pay.</p>
-                  <p>All transactions are securely processed by Stripe.</p>
+                  <p className="font-medium mb-1">{booking.securePayment}</p>
+                  <p>{booking.stripeProcessed}</p>
                   <div className="mt-3 flex justify-center">
-                    <Image src="/images/cards.webp" alt="Payment methods accepted" width={280} height={40} className="object-contain" />
+                    <Image src="/images/cards.webp" alt={booking.cardsAlt} width={280} height={40} className="object-contain" />
                   </div>
                 </div>
               </div>
@@ -374,19 +360,19 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
             >
               {/* Age Information */}
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold text-gray-800 mb-2">Age Groups & Pricing</h4>
+                <h4 className="font-semibold text-gray-800 mb-2">{booking.ageTitle}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
-                    <span><strong>Adults:</strong> €80 per person</span>
+                    <span><strong>{booking.adults}</strong> €80</span>
                   </div>
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-                    <span><strong>Children (6-12 years):</strong> €45</span>
+                    <span><strong>{booking.children}</strong> €45</span>
                   </div>
                   <div className="flex items-center">
                     <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                    <span><strong>Infants (0-5 years):</strong> Free</span>
+                    <span><strong>{booking.infants}</strong> {booking.freeLabel}</span>
                   </div>
                 </div>
               </div>
@@ -401,12 +387,14 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                   displayBillingTerm: true,
                   showQuantity: true,
                   titleVariant: "Modern",
-                  bookNow: "BOOK SUNSET TRIP",
-                  confirmReservationAndPay: "CONFIRM & PAY",
-                  selectExperienceLabel: "Sunset Experience",
-                  addonsLabel: "Add-ons",
-                  childrenAge: "6 to 12 Years",
-                  infantAge: "0 to 5 Years"
+                  quantity: booking.guestsLabel,
+                  bookNow: ui.bookNow,
+                  confirmReservationAndPay: booking.confirmPay,
+                  selectExperienceLabel: ui.experienceLabel,
+                  addonsLabel: booking.addons,
+                  childrenAge: booking.childrenAge,
+                  infantAge: "0 to 5 Years",
+                  depositObservation: booking.depositObservation,
                 }}
               />
             </motion.div>
@@ -424,10 +412,10 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
                 </div>
                 <div className="ml-3">
                   <p className="text-sm md:text-base text-blue-800">
-                    <span className="font-medium">Looking for a daytime adventure?</span> Check out our popular{' '}
-                    <Link href="/boat-trips/day-trip" className="font-bold underline text-blue-900 hover:text-blue-600 transition-colors">
-                      Mixed Daytime Tour
-                    </Link> — explore beautiful beaches and enjoy water activities with unlimited drinks and tapas!
+                    <span className="font-medium">{ui.crossLead}</span>{' '}
+                    <Link href={ui.crossHref} className="font-bold underline text-blue-900 hover:text-blue-600 transition-colors">
+                      {ui.crossLink}
+                    </Link>{' '}{ui.crossRest}
                   </p>
                 </div>
               </div>
@@ -443,14 +431,14 @@ export default function SunsetTripClientPage({}: SunsetTripClientPageProps) {
         <div className="bg-gradient-to-r from-orange-600 to-pink-500 rounded-2xl overflow-hidden shadow-xl my-12">
           <div className="relative px-6 py-16 md:p-12 text-white text-center md:text-left md:flex items-center justify-between">
             <div className="md:max-w-xl mb-8 md:mb-0">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready for a Magical Evening?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">{ui.ctaTitle}</h2>
               <p className="text-orange-100 text-lg">
-                Don&apos;t miss Ibiza&apos;s most spectacular sunset. Book your spot now!
+                {ui.ctaText}
               </p>
             </div>
             <Link href="#booking-widget">
               <span className="inline-block bg-white text-orange-600 hover:bg-orange-50 font-bold py-3 px-8 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
-                Book Your Sunset Experience
+                {ui.ctaButton}
               </span>
             </Link>
           </div>

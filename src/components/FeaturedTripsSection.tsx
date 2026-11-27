@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import TripCard from './ui/TripCard';
 import { DAY_TRIP_BADGE, SUNSET_TRIP_BADGE } from '@/lib/trip-schedule-copy';
+import { getClientSiteLocale } from '@/lib/site-locale';
+import { getFooterCopy } from '@/lib/page-copy/footer';
 
 // Animation variants
 const staggerContainer = {
@@ -129,6 +131,10 @@ const tripData = {
 };
 
 export default function FeaturedTripsSection() {
+  const locale = getClientSiteLocale();
+  const labels = getFooterCopy(locale);
+  const midday = { ...tripData.middayTrip, badgeText: DAY_TRIP_BADGE[locale] };
+  const sunset = { ...tripData.sunsetTrip, badgeText: SUNSET_TRIP_BADGE[locale] };
   return (
     <section className="py-8 md:py-12 bg-gradient-to-b from-white via-blue-50/10 to-transparent relative z-10">
       <motion.div 
@@ -138,7 +144,7 @@ export default function FeaturedTripsSection() {
       >
         <div className="text-center mb-10 md:mb-14 max-w-3xl mx-auto">
           <span className="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 text-sm font-medium mb-4">
-            OUR EXPERIENCES
+            {labels.explore}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-gray-900">
             Choose Your Ibiza Boat Experience
@@ -149,15 +155,15 @@ export default function FeaturedTripsSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 max-w-7xl mx-auto">
           <TripCard 
-            {...tripData.middayTrip} 
+            {...midday} 
             delay={0.1} 
-            isPopular={tripData.middayTrip.isPopular} 
-            description={tripData.middayTrip.description}
+            isPopular={midday.isPopular} 
+            description={midday.description}
           />
           <TripCard 
-            {...tripData.sunsetTrip} 
+            {...sunset} 
             delay={0.2} 
-            description={tripData.sunsetTrip.description}
+            description={sunset.description}
           />
           <TripCard 
             {...tripData.privateCharter} 

@@ -19,9 +19,11 @@ export interface BlogPost {
 // Definir las props que recibe el componente
 interface BlogClientPageProps {
   posts: BlogPost[];
+  title?: string;
+  intro?: string;
 }
 
-export default function BlogClientPage({ posts }: BlogClientPageProps) {
+export default function BlogClientPage({ posts, title = "Salvador Ibiza Blog", intro = "Stories, tips, and insights from our adventures on the Mediterranean." }: BlogClientPageProps) {
   return (
     <div className="bg-gradient-to-b from-white via-blue-50/10 to-white py-20 md:py-28">
       <div className="container mx-auto px-4">
@@ -32,10 +34,10 @@ export default function BlogClientPage({ posts }: BlogClientPageProps) {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-            Salvador Ibiza Blog
+            {title}
           </h1>
           <p className="text-lg md:text-xl text-gray-500 max-w-3xl mx-auto">
-            Stories, tips, and insights from our adventures on the Mediterranean.
+            {intro}
           </p>
         </motion.div>
 

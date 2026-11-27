@@ -18,9 +18,8 @@ export const metadata = pageMetadata({
 
 export default async function SunsetTripPage() {
   const sunsetTripJsonLd = await buildProductSchema({
-    name: "Sunset Boat Trip in Ibiza - Salvador Ibiza",
-    description:
-      "All-inclusive sunset boat trip in Ibiza with captain. Enjoy 3 hours of navigation with catering, drinks, paddle surf and snorkel included.",
+    name: sunsetTripSeo.title,
+    description: sunsetTripSeo.description,
     path: "/boat-trips/sunset-trip",
     price: "80.00",
     image: "/images/boat/sunset.png",

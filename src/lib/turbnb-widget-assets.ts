@@ -1,4 +1,9 @@
 import { getSiteLocale } from '@/lib/site-locale';
+import { localizeWidgetProperties } from '@/lib/page-copy/shared-booking';
+import {
+  getSharedMixedDepositObservation,
+  SHARED_MIXED_DEPOSIT_OBSERVATION,
+} from '@/lib/booking-deposit-policy';
 
 /**
  * Turbookings / Turbnb — assets estáticos del widget de reservas.
@@ -26,7 +31,7 @@ export const USE_TURBNB_WIDGET_V2 = true;
 export const USE_LOCAL_TURBNB_WIDGET_ASSETS = true;
 
 /** Idioma por defecto del widget en este sitio (inglés) */
-export const TURBNB_DEFAULT_LOCALE = 'en';
+export const TURBNB_DEFAULT_LOCALE = 'nl';
 
 /**
  * Bundle v2 servido desde .com — los sitios .es / .nl / .fr pueden apuntar aquí
@@ -71,8 +76,14 @@ export function mergeTurboBookingCustomProperties(
   const locale =
     TURBNB_DEFAULT_LOCALE !== 'en' ? TURBNB_DEFAULT_LOCALE : getSiteLocale();
 
+  const localized = localizeWidgetProperties(customProperties, locale);
+  const deposit = localized.depositObservation;
+  if (deposit === undefined || deposit === SHARED_MIXED_DEPOSIT_OBSERVATION) {
+    localized.depositObservation = getSharedMixedDepositObservation(locale);
+  }
+
   return {
     locale,
-    ...customProperties,
+    ...localized,
   };
 }

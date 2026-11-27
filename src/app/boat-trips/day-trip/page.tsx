@@ -18,9 +18,8 @@ export const metadata = pageMetadata({
 
 export default async function DayTripPage() {
   const dayTripJsonLd = await buildProductSchema({
-    name: "All inclusive boat trip and tours in Ibiza - Salvador Ibiza",
-    description:
-      "All-inclusive day boat trip in Ibiza with captain. Enjoy 3 hours of navigation with catering, drinks, paddle surf and snorkel included.",
+    name: dayTripSeo.title,
+    description: dayTripSeo.description,
     path: "/boat-trips/day-trip",
     price: "80.00",
     image: "/images/optimized/salvador-ibiza-cala-comte-guests-paddleboarding.webp",

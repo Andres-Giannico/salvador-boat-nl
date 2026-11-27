@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { businessContact } from '@/config/site';
 import { getHeroCopy } from '@/lib/seo-i18n';
-import { getClientSiteLocale } from '@/lib/site-locale';
+import { getClientSiteLocale, type SiteLocale } from '@/lib/site-locale';
+import { cn } from '@/lib/utils';
+
+const LONG_HERO_LOCALES: SiteLocale[] = ['es', 'fr'];
 
 const fadeIn = (delay = 0) => ({
   hidden: { opacity: 0, y: 20 },
@@ -40,10 +43,12 @@ export default function Hero() {
     window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
   };
 
-  const copy = getHeroCopy(getClientSiteLocale());
+  const locale = getClientSiteLocale();
+  const copy = getHeroCopy(locale);
+  const isLongHeroCopy = LONG_HERO_LOCALES.includes(locale);
 
   return (
-    <div className="relative h-[100vh] md:h-screen flex items-center justify-center text-center overflow-hidden">
+    <div className="relative min-h-[100dvh] flex flex-col items-center justify-center text-center overflow-x-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/optimized/salvador-ibiza-cala-comte-paddleboard-flower.webp"
@@ -58,7 +63,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-10"></div>
       </div>
 
-      <div className="relative z-20 flex flex-col items-center justify-center h-full w-full px-4 max-w-screen-xl mx-auto">
+      <div className="relative z-20 flex flex-col items-center justify-center w-full px-4 max-w-screen-xl mx-auto pt-20 pb-10 md:pt-24 md:pb-16">
         <motion.div
           variants={fadeIn(0.1)}
           initial="hidden"
@@ -76,7 +81,14 @@ export default function Hero() {
           animate="visible"
           className="max-w-5xl mb-5 md:mb-6"
         >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-4 md:mb-6 leading-[1.1] tracking-tight">
+          <h1
+            className={cn(
+              'font-display font-bold text-white mb-4 md:mb-6 leading-[1.1] tracking-tight text-balance',
+              isLongHeroCopy
+                ? 'text-3xl sm:text-5xl md:text-6xl lg:text-7xl'
+                : 'text-4xl sm:text-6xl md:text-7xl lg:text-8xl',
+            )}
+          >
             {copy.h1Line1}
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/80">
@@ -195,31 +207,32 @@ export default function Hero() {
           <span className="font-light tracking-wider text-sm md:text-base">UNFORGETTABLE MOMENTS</span>
         </motion.div>
 
-        <motion.div
-          variants={fadeIn(0.5)}
-          initial="hidden"
-          animate="visible"
-          className="hidden md:block absolute bottom-8 md:bottom-12 left-1/2 transform -translate-x-1/2"
-        >
-          <button
-            type="button"
-            onClick={handleScrollDown}
-            aria-label="Scroll to content"
-            className="flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
-              className="flex flex-col items-center"
-            >
-              <span className="text-white/40 text-xs md:text-sm tracking-widest font-light mb-2 md:mb-3">
-                SCROLL
-              </span>
-              <div className="w-px h-6 md:h-8 bg-gradient-to-b from-white/40 to-transparent"></div>
-            </motion.div>
-          </button>
-        </motion.div>
       </div>
+
+      <motion.div
+        variants={fadeIn(0.5)}
+        initial="hidden"
+        animate="visible"
+        className="hidden md:block absolute bottom-8 md:bottom-12 left-1/2 z-20 -translate-x-1/2"
+      >
+        <button
+          type="button"
+          onClick={handleScrollDown}
+          aria-label="Scroll to content"
+          className="flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2"
+        >
+          <motion.div
+            animate={{ y: [0, 12, 0] }}
+            transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
+            className="flex flex-col items-center"
+          >
+            <span className="text-white/40 text-xs md:text-sm tracking-widest font-light mb-2 md:mb-3">
+              SCROLL
+            </span>
+            <div className="w-px h-6 md:h-8 bg-gradient-to-b from-white/40 to-transparent"></div>
+          </motion.div>
+        </button>
+      </motion.div>
     </div>
   );
 }

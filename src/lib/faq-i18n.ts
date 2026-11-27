@@ -2,6 +2,7 @@ import type { PlainFaq } from "@/lib/faq-schema";
 import {
   CANCELLATION_POLICY_FAQ_EN,
   CANCELLATION_POLICY_FAQ_ES,
+  getCancellationPolicyFaq,
 } from "@/lib/booking-deposit-policy";
 import { discoverabilityFaqs } from "@/lib/discoverability-faqs";
 import {
@@ -599,7 +600,7 @@ const FAQ_CATEGORIES_I18N: Record<SiteLocale, FaqCategories> = {
       { question: "Wat is inbegrepen?", answer: "Kapitein, bemanning, brandstof, open bar, tapas, fruit, paddleboards, kajaks en snorkel. Privé met premium opties." },
       { question: "Eigen eten en drinken?", answer: "Eigen eten mag, vooral op privé charters. Eigen drank niet toegestaan — volledige open bar inbegrepen." },
       { question: "Hoe boek ik?", answer: "Online via salvadoribiza.com/book-now met live beschikbaarheid. Bevestigingsvoucher met alle details." },
-      { question: "Annuleringsbeleid?", answer: "Varieert per tocht en termijn. Meestal volledige of gedeeltelijke terugbetaling bij voldoende vooruitzicht. Neem contact op." },
+      { question: "Annuleringsbeleid?", answer: getCancellationPolicyFaq("nl") },
     ],
     onboard: [
       { question: "Maximale capaciteit?", answer: "Tot 35 passagiers op gedeelde tochten. Check individuele pagina's of contact." },
@@ -631,7 +632,7 @@ const FAQ_CATEGORIES_I18N: Record<SiteLocale, FaqCategories> = {
       { question: "Qu'est-ce qui est inclus ?", answer: "Capitaine, équipage, carburant, open bar, tapas, fruits, paddle, kayaks et snorkel. Privés avec options premium." },
       { question: "Nourriture et boissons propres ?", answer: "Nourriture autorisée, surtout en privé. Boissons extérieures interdites — open bar complet inclus." },
       { question: "Comment réserver ?", answer: "En ligne sur salvadoribiza.com/book-now avec disponibilité en direct. Voucher de confirmation fourni." },
-      { question: "Politique d'annulation ?", answer: "Varie selon type et délai. Remboursement total ou partiel avec préavis suffisant. Contactez-nous." },
+      { question: "Politique d'annulation ?", answer: getCancellationPolicyFaq("fr") },
     ],
     onboard: [
       { question: "Capacité maximale ?", answer: "Jusqu'à 35 passagers en partagé. Voir pages individuelles ou contact." },
