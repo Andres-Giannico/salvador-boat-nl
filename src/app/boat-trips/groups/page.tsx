@@ -2,18 +2,42 @@ import Image from 'next/image';
 import Link from 'next/link';
 import TurbnbWidget from '@/components/booking/TurbnbWidget';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
 import { buildProductSchema } from '@/lib/product-schema';
+import { getSiteLocale, type SiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
-  title: 'Group Boat Trips Ibiza (3 hours) | Friends & Celebrations',
-  description: 'Perfect group boat trips in Ibiza for friends, birthdays, hen/stag parties and reunions. Up to 35 guests, all-inclusive drinks, tapas and water sports from San Antonio.',
+const GROUPS_SEO: Record<SiteLocale, { title: string; description: string; keywords: string }> = {
+  en: {
+    title: 'Group Boat Trips Ibiza (3 hours) | Friends & Celebrations',
+    description: 'Group boat trips in Ibiza for friends, birthdays, hen/stag parties and reunions. Up to 35 guests, all-inclusive drinks, tapas and water sports.',
+    keywords: 'group boat trips Ibiza, friends boat trip Ibiza, birthday boat party Ibiza, large group boat tour Ibiza',
+  },
+  es: {
+    title: 'Excursiones en Barco para Grupos en Ibiza | Hasta 35 personas',
+    description: 'Excursiones en barco en Ibiza para grupos de amigos, cumpleaños y despedidas. Hasta 35 personas con barra libre, tapas y deportes acuáticos.',
+    keywords: 'excursiones barco grupos ibiza, barco para grupos san antonio, fiesta barco cumpleaños ibiza',
+  },
+  nl: {
+    title: 'Groepsboottochten Ibiza (3 uur) | Vrienden & Feesten',
+    description: 'Groepsboottochten op Ibiza voor vrienden, verjaardagen en reünies. Tot 35 gasten all-inclusive met drankjes, tapas en watersport.',
+    keywords: 'groepsboottocht ibiza, boot voor groepen ibiza, verjaardag boot ibiza',
+  },
+  fr: {
+    title: 'Excursions en Bateau pour Groupes à Ibiza | Jusqu’à 35 invités',
+    description: 'Sorties bateau en groupe à Ibiza pour amis, anniversaires et EVJF/EVG. Jusqu’à 35 personnes tout compris depuis San Antonio.',
+    keywords: 'excursion bateau groupe ibiza, sortie groupe san antonio, bateau anniversaire ibiza',
+  },
+};
+
+const locale = getSiteLocale();
+const seo = GROUPS_SEO[locale];
+
+export const metadata = pageMetadata({
+  ...seo,
   path: '/boat-trips/groups',
-  keywords: 'group boat trips Ibiza, friends boat trip Ibiza, birthday boat party Ibiza, hen party boat Ibiza, stag party boat Ibiza, large group boat tour Ibiza',
-  ogTitle: 'Group Boat Trips Ibiza | Friends & Celebrations',
-  ogDescription: 'Book a group boat trip in Ibiza for friends and celebrations. All-inclusive 3-hour cruises with drinks, tapas and water sports for up to 35 guests.',
   ogImage: '/images/boat/chicasmuyfelices.webp',
   ogImageAlt: 'Happy group of friends enjoying boat trip in Ibiza',
+  locale,
 });
 
 export default async function GroupBoatTripsPage() {

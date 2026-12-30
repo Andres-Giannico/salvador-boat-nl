@@ -145,7 +145,6 @@ export default function WeddingsClientPage() {
       link.rel = 'stylesheet';
       link.href = TURBNB_WIDGET_CSS;
       document.head.appendChild(link);
-      console.log('Turbnb CSS link added to head');
     }
   }, []);
 
@@ -198,7 +197,6 @@ export default function WeddingsClientPage() {
               "depositObservation": WEDDING_CHARTER_DEPOSIT_OBSERVATION
             }),
           });
-          console.log('Wedding Widget Initialized');
         } catch (error) {
           console.error("Error initializing wedding widget:", error);
         }
@@ -217,7 +215,6 @@ export default function WeddingsClientPage() {
         src={TURBNB_WIDGET_JS}
         strategy="afterInteractive"
         onLoad={() => {
-          console.log('TurboBooking script loaded for weddings');
           if (showDirectWidget) {
             const widgetElement = document.getElementById('turbnb-booking-wedding');
             if (typeof window.TurboBooking !== 'undefined' && widgetElement) {
@@ -240,7 +237,6 @@ export default function WeddingsClientPage() {
                     "depositObservation": WEDDING_CHARTER_DEPOSIT_OBSERVATION
                   }),
                 });
-                console.log('Wedding widget initialized on script load');
               } catch (error) {
                 console.error('Error initializing wedding widget on script load:', error);
               }

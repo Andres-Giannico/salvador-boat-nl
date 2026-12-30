@@ -46,8 +46,6 @@ const BookingModal: React.FC<BookingModalProps> = ({
   const initializeWidget = useCallback(() => {
     if (scriptLoaded && isOpen && widgetContainerRef.current && !widgetInitialized.current) {
       try {
-        console.log(`Attempting to initialize TurboBooking for productId: ${productId} in container: #${widgetContainerId}`);
-        
         if (typeof window.TurboBooking === 'undefined') {
           console.warn("TurboBooking class not found on window. Retrying initialization shortly...");
           setTimeout(initializeWidget, 300);
@@ -64,7 +62,6 @@ const BookingModal: React.FC<BookingModalProps> = ({
             customProperties: mergeTurboBookingCustomProperties(customProperties),
           });
           widgetInitialized.current = true;
-          console.log(`TurboBooking initialized successfully for productId: ${productId}`);
         }
       } catch (error) {
         console.error(`Failed to initialize TurboBooking for productId: ${productId}`, error);
@@ -103,7 +100,6 @@ const BookingModal: React.FC<BookingModalProps> = ({
         src={TURBNB_WIDGET_JS}
         strategy="lazyOnload"
         onReady={() => {
-          console.log("TurboBooking script ready (onReady).");
           if (typeof window.TurboBooking !== 'undefined') {
              setScriptLoaded(true);
           } else {

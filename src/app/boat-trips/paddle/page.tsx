@@ -2,18 +2,42 @@ import Image from 'next/image';
 import Link from 'next/link';
 import TurbnbWidget from '@/components/booking/TurbnbWidget';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
 import { buildProductSchema } from '@/lib/product-schema';
+import { getSiteLocale, type SiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
-  title: 'Paddle Boarding Boat Trips Ibiza (3 hours) | SUP Adventures',
-  description: 'Amazing paddle boarding boat trips in Ibiza with 15 premium SUP boards included. Explore hidden coves and crystal-clear waters on your paddle board adventure.',
+const PADDLE_SEO: Record<SiteLocale, { title: string; description: string; keywords: string }> = {
+  en: {
+    title: 'Paddle Boarding Boat Trips Ibiza (3 hours) | SUP Adventures',
+    description: 'Amazing paddle boarding boat trips in Ibiza with 15 premium SUP boards included. Explore hidden coves and crystal-clear waters.',
+    keywords: 'paddle boarding Ibiza, SUP boat trips, paddle board rental Ibiza, SUP adventure Ibiza',
+  },
+  es: {
+    title: 'Excursiones en Barco con Paddle Surf (SUP) en Ibiza',
+    description: 'Excursiones de 3 horas desde San Antonio con 15 tablas de paddle surf incluidas, kayaks, snorkel, tapas y barra libre.',
+    keywords: 'paddle surf ibiza barco, sup ibiza excursion, excursion barco paddle san antonio',
+  },
+  nl: {
+    title: 'Paddleboard (SUP) Boottochten Ibiza (3 uur)',
+    description: 'All-inclusive boottocht op Ibiza inclusief 15 premium SUP-boards, kajaks, snorkelen, tapas en open bar.',
+    keywords: 'paddleboard ibiza boot, sup tour ibiza, suppen san antonio ibiza',
+  },
+  fr: {
+    title: 'Excursions Bateau & Paddle (SUP) à Ibiza (3 h)',
+    description: 'Sorties bateau tout compris à Ibiza avec 15 paddles inclus, kayaks, snorkeling, tapas et open bar.',
+    keywords: 'paddle ibiza bateau, sup excursion ibiza, sortie bateau paddle san antonio',
+  },
+};
+
+const locale = getSiteLocale();
+const seo = PADDLE_SEO[locale];
+
+export const metadata = pageMetadata({
+  ...seo,
   path: '/boat-trips/paddle',
-  keywords: 'paddle boarding Ibiza, SUP boat trips, paddle board rental Ibiza, stand up paddle boarding, SUP adventure Ibiza, paddle board tours',
-  ogTitle: 'Paddle Boarding Boat Trips Ibiza | SUP Adventures',
-  ogDescription: 'Amazing paddle boarding boat trips in Ibiza with 15 premium SUP boards included. Explore hidden coves and crystal-clear waters.',
   ogImage: '/images/optimized/salvador-ibiza-paddleboard-group.webp',
-  ogImageAlt: 'Woman paddle boarding during Ibiza boat trip',
+  ogImageAlt: 'Paddle boarding during Ibiza boat trip',
+  locale,
 });
 
 // JSON-LD structured data for paddle boarding boat trips — no aggregateRating (reviews on canonical product pages only)

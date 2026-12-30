@@ -1,11 +1,13 @@
 import React from 'react';
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
+import { getSiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
+export const metadata = pageMetadata({
   title: 'Partner Earnings',
   description: 'Information about our partner earnings program.',
   path: '/partners/earnings',
-  robots: { index: true, follow: true },
+  locale: getSiteLocale(),
+  robots: { index: false, follow: true },
 });
 
 export default function PartnerEarningsPage() {

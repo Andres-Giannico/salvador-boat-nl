@@ -195,7 +195,7 @@ export default function AboutClientPage() {
               <p className="text-gray-600 leading-relaxed">{copy.crew}</p>
               <div className="mt-8">
                 <Image
-                  src="/images/crew-boat.jpeg"
+                  src="/images/optimized/salvador-ibiza-crew-boat.webp"
                   alt="Salvador Ibiza Crew"
                   width={500}
                   height={400}

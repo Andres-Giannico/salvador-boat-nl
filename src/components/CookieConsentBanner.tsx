@@ -23,7 +23,6 @@ const updateGoogleConsent = (analyticsStatus: ConsentStatus, adStatus: ConsentSt
       'ad_user_data': adStatus,
       'ad_personalization': adStatus
     });
-    console.log(`Google Consent updated: analytics=${analyticsStatus}, ad=${adStatus}`);
   } else {
     console.warn('window.gtag not found when updating consent.');
   }

@@ -44,7 +44,7 @@ const allImages: GalleryImage[] = [
   { src: "/images/optimized/salvador-ibiza-cala-comte-clear-water-shadows.webp", alt: "Drone view of Salvador Ibiza in Cala Comte showing turquoise water and paddleboard shadows" },
   { src: "/images/boat/doschicasensup.webp", alt: "Two friends on paddleboards near the boat" },
   { src: "/images/boat/parejasnorkeling.webp", alt: "Couple snorkeling and discovering the seabed" },
-  { src: "/images/boat/chicaparadaensup.png", alt: "Woman balancing on a paddleboard (wide view)" },
+  { src: "/images/optimized/salvador-ibiza-sup-standing.webp", alt: "Woman balancing on a paddleboard (wide view)" },
   { src: "/images/optimized/salvador-ibiza-cala-comte-bow-lounge-aerial.webp", alt: "Aerial view of the Salvador Ibiza bow lounge area in Cala Comte" },
   { src: "/images/optimized/ibiza-sunset-boat-trip-salvador.webp", alt: "Spectacular sunset over the Ibiza sea" },
   { src: "/images/optimized/salvador-ibiza-boat-console-captain.webp", alt: "Detail of the Salvador Ibiza helm station" },

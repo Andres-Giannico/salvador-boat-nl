@@ -1,10 +1,12 @@
-import { enPageMetadata } from '@/lib/page-meta';
+import { pageMetadata } from '@/lib/page-meta';
+import { getSiteLocale } from '@/lib/site-locale';
 
-export const metadata = enPageMetadata({
-  title: 'Turvok integration | Salvador Ibiza',
+export const metadata = pageMetadata({
+  title: 'Turvok Integration | Salvador Ibiza',
   description:
     'How Salvador Ibiza partners with Turvok for secure online booking, live availability, and partner tools.',
   path: '/partners/turbookings',
+  locale: getSiteLocale(),
   robots: { index: true, follow: true },
 });
 

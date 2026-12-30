@@ -186,7 +186,6 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
       link.rel = 'stylesheet';
       link.href = TURBNB_WIDGET_CSS;
       document.head.appendChild(link);
-      console.log('Turbnb CSS link added to head');
     }
   }, []);
 
@@ -276,7 +275,6 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
 
             }),
           });
-          console.log('Direct Charter Widget Initialized');
         } catch (error) {
           console.error("Error initializing direct charter widget:", error);
         }
@@ -297,7 +295,6 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
         src={TURBNB_WIDGET_JS}
         strategy="afterInteractive"
         onLoad={() => {
-           console.log('TurboBooking script loaded via Next Script');
            // Intentar inicializar el widget si debe ser visible
            if (showDirectWidget) {
               const widgetElement = document.getElementById('turbnb-booking-3');
@@ -321,7 +318,6 @@ export default function PrivateBoatTripsClientPage({ perfectFor }: PrivateBoatTr
                       "depositObservation": getPrivateCharterDepositObservation(getClientSiteLocale())
                     }),
                    });
-                   console.log('TurboBooking widget initialized directly in page on script load');
                  } catch (error) {
                    console.error('Error initializing TurboBooking widget on script load:', error);
                  }

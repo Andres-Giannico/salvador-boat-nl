@@ -15,6 +15,17 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Este deploy usa paths sin prefijo (/boat-trips). Redirige /en/* por bookmarks o confusión con otros entornos.
+      {
+        source: '/en',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/en/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
       // SEO: canonical product URLs — consolidate duplicate intent
       {
         source: '/boat-trips/sunset',
@@ -168,7 +179,7 @@ const nextConfig = {
       },
       {
         source: '/salvadoribiza.com/blog/what-we-do/henstag-parties-in-ibiza.html',
-        destination: '/corporate-events',
+        destination: '/hen-stag-boat-ibiza',
         permanent: true,
       },
       {
@@ -233,7 +244,7 @@ const nextConfig = {
       },
       {
         source: '/salvadoribiza.com/not-listed/private-boat-charter-full-day.html',
-        destination: '/private-charter',
+        destination: '/private-boat-trips',
         permanent: true,
       },
       {
@@ -243,12 +254,12 @@ const nextConfig = {
       },
       {
         source: '/www.salvadoribiza.com/index.php/blog/what-we-do/henstag-parties-in-ibiza.html',
-        destination: '/corporate-events',
+        destination: '/hen-stag-boat-ibiza',
         permanent: true,
       },
       {
         source: '/salvadoribiza.com/book-now/private-boat-charter-full-day.html',
-        destination: '/private-charter',
+        destination: '/private-boat-trips',
         permanent: true,
       },
       {
