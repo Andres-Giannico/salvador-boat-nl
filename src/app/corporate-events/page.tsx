@@ -2,6 +2,10 @@ import CorporateEventsClientPage from './page.client';
 import { FiBriefcase, FiUsers, FiSun, FiCheckCircle, FiAward, FiCoffee, FiHelpCircle } from 'react-icons/fi';
 import { GiPartyPopper, GiTeamIdea } from 'react-icons/gi';
 import { staticPageMetadata } from '@/lib/page-copy/static-seo';
+import { getSiteUrl } from '@/config/site';
+import { buildFaqPageSchema } from '@/lib/faq-schema';
+import { getCorporateCopy } from '@/lib/page-copy/marketing';
+import { getSiteLocale } from '@/lib/site-locale';
 
 export const metadata = staticPageMetadata('corporate-events', '/corporate-events');
 
@@ -50,6 +54,34 @@ const getIconName = (icon: any): string => {
 };
 
 // --- Server Component --- 
+const corporateServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Corporate Boat Events & Team Building Ibiza",
+  description:
+    "Exclusive 4-hour private corporate boat charters aboard Salvador Ibiza in San Antonio. Ideal for team building, client entertainment, incentives and executive retreats for up to 35 guests.",
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Salvador Ibiza",
+    url: getSiteUrl(),
+  },
+  areaServed: {
+    "@type": "Place",
+    name: "Ibiza, Balearic Islands, Spain",
+  },
+  serviceType: "Corporate Event Venue & Private Boat Charter",
+  offers: {
+    "@type": "Offer",
+    price: "1350",
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    url: `${getSiteUrl()}/corporate-events`,
+  },
+};
+
+const corporateLocale = getSiteLocale();
+const corporateFaqSchema = buildFaqPageSchema(getCorporateCopy(corporateLocale).faqs);
+
 export default async function CorporateEventsPage() {
   // Prepare props for client component with icon names as strings
   const highlightsProps = corporateHighlights.map(item => ({ ...item, icon: getIconName(item.icon) }));
@@ -57,7 +89,14 @@ export default async function CorporateEventsPage() {
 
   return (
     <>
-      {/* Optional: Add JSON-LD Schema for Service */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(corporateServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(corporateFaqSchema) }}
+      />
       <CorporateEventsClientPage 
         highlights={highlightsProps}
         idealFor={idealForProps}

@@ -16,6 +16,24 @@ type Localized = { title: string; excerpt: string; category: string; lead: strin
 
 const BASE = [
   {
+    slug: "private-boat-charter-ibiza-cost-guide",
+    date: "December 29, 2026",
+    author: "Salvador Team",
+    imageUrl: "/images/optimized/salvador-ibiza-cala-comte-wide-aerial-view.webp",
+  },
+  {
+    slug: "corporate-events-boat-ibiza",
+    date: "December 29, 2026",
+    author: "Salvador Team",
+    imageUrl: "/images/optimized/salvador-ibiza-boat-aerial-view.webp",
+  },
+  {
+    slug: "cala-comte-vs-cala-bassa-boat-trip",
+    date: "December 29, 2026",
+    author: "Captain Alex",
+    imageUrl: "/images/optimized/salvador-ibiza-cala-comte-red-deck-aerial.webp",
+  },
+  {
     slug: "discover-love-at-sea",
     date: "April 25, 2025",
     author: "Salvador Team",
@@ -42,6 +60,24 @@ const BASE = [
 ] as const;
 
 const TEXT: Record<string, Record<SiteLocale, Localized>> = {
+  "private-boat-charter-ibiza-cost-guide": {
+    en: { title: "Private Boat Charter Ibiza: Prices, Capacity & What's Included", excerpt: "Real breakdown of private boat charter prices in Ibiza (up to 35 guests), open bar, fuel, routes and extra hours.", category: "Private Charters", lead: "Planning a private boat charter in Ibiza? Here is a transparent breakdown of prices, capacity, routes and what is included." },
+    es: { title: "Charter privado en Ibiza: precios, capacidad y qué incluye", excerpt: "Guía real de precios para alquilar un barco privado en Ibiza (hasta 35 personas), barra libre, combustible y rutas.", category: "Charter privado", lead: "¿Planeas un charter privado en Ibiza? Aquí tienes un desglose claro de precios, capacidad, rutas y qué está incluido." },
+    nl: { title: "Privé bootcharter Ibiza: prijzen, capaciteit & wat is inbegrepen", excerpt: "Transparant overzicht van privé charterprijzen op Ibiza (tot 35 gasten), open bar, brandstof en routes.", category: "Privé charter", lead: "Een privé boot huren op Ibiza? Dit zijn de echte prijzen, capaciteit, routes en inclusieve services." },
+    fr: { title: "Charter privé à Ibiza : prix, capacité et prestations incluses", excerpt: "Guide transparent des tarifs d'un bateau privé à Ibiza (jusqu'à 35 invités), open bar, carburant et itinéraires.", category: "Charters privés", lead: "Vous préparez un charter privé à Ibiza ? Voici le détail des tarifs, de la capacité et de ce qui est inclus." },
+  },
+  "corporate-events-boat-ibiza": {
+    en: { title: "Corporate Events & Team Building on a Boat in Ibiza: Complete Guide", excerpt: "How to organize a memorable company event, offsite or client cruise for up to 35 guests from San Antonio.", category: "Corporate Events", lead: "From team building with paddleboards to sunset client hospitality, here is how to run an effortless corporate boat event in Ibiza." },
+    es: { title: "Eventos de empresa y team building en barco en Ibiza: guía completa", excerpt: "Cómo organizar un evento corporativo, incentivo o salida con clientes para hasta 35 personas desde San Antonio.", category: "Eventos corporativos", lead: "Desde team building con paddle surf hasta atardeceres para clientes: así se organiza un evento corporativo redondo en Ibiza." },
+    nl: { title: "Zakelijke events & team building op een boot op Ibiza: complete gids", excerpt: "Zo organiseer je een onvergetelijk bedrijfsuitje of klantevent voor tot 35 gasten vanuit San Antonio.", category: "Zakelijke events", lead: "Van team building met SUP tot sunset hospitality: een complete gids voor zakelijke bootcharters op Ibiza." },
+    fr: { title: "Événements corporate & team building en bateau à Ibiza : le guide", excerpt: "Comment organiser un séminaire, incentive ou sortie clients jusqu'à 35 personnes au départ de San Antonio.", category: "Événements corporate", lead: "Du team building en paddle au sunset pour vos clients : tout pour réussir votre événement en mer à Ibiza." },
+  },
+  "cala-comte-vs-cala-bassa-boat-trip": {
+    en: { title: "Cala Comte vs Cala Bassa by Boat: Which Ibiza Cove Is Better?", excerpt: "Compare water clarity, sunset views, snorkeling spots and boat access between Cala Comte, Cala Bassa and the north coast.", category: "Routes & Coves", lead: "Wondering which west coast cove is best by boat? Compare Cala Comte, Cala Bassa and our captain's north coast alternative." },
+    es: { title: "Cala Comte vs Cala Bassa en barco: ¿cuál es mejor?", excerpt: "Comparamos color del agua, atardecer, snorkel y acceso en barco entre Cala Comte, Cala Bassa y la costa norte.", category: "Rutas y calas", lead: "¿Dudas entre Cala Comte y Cala Bassa en barco? Comparamos ambas calas y la alternativa de costa norte." },
+    nl: { title: "Cala Comte vs Cala Bassa per boot: welke baai is mooier?", excerpt: "Vergelijk helder water, zonsondergang, snorkelplekken en bereikbaarheid tussen Cala Comte en Cala Bassa.", category: "Routes & baaien", lead: "Twijfel je tussen Cala Comte en Cala Bassa per boot? Vergelijk beide baaien en de noordkustroute." },
+    fr: { title: "Cala Comte vs Cala Bassa en bateau : quelle crique choisir ?", excerpt: "Comparatif eau turquoise, coucher de soleil, snorkeling et accès en bateau entre Cala Comte et Cala Bassa.", category: "Itinéraires & criques", lead: "Vous hésitez entre Cala Comte et Cala Bassa en bateau ? Comparatif complet et alternative côte nord." },
+  },
   "discover-love-at-sea": {
     en: { title: "Discover Love at Sea: A Romantic Sunset Trip", excerpt: "A romantic Ibiza sunset aboard Salvador for couples and celebrations.", category: "Romantic Trips", lead: "Share Ibiza's sunset from the deck of Salvador, with open bar, tapas and a private feel even on a shared cruise." },
     es: { title: "El amor en el mar: un atardecer romántico", excerpt: "Un atardecer romántico en Ibiza a bordo de Salvador, para parejas y celebraciones.", category: "Viajes románticos", lead: "Comparte el atardecer de Ibiza desde la cubierta de Salvador, con barra libre, tapas y ambiente íntimo." },

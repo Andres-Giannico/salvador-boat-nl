@@ -120,9 +120,31 @@ export async function buildLocalBusinessSchema(
             "@type": "Service",
             name: "Private Boat Charter",
             description:
-              "Exclusive private boat charters with customized itinerary and premium service",
+              "Exclusive private boat charters (4 hours, up to 35 guests) with customized itinerary and premium service",
           },
           price: "1350",
+          priceCurrency: "EUR",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Corporate Events & Team Building",
+            description:
+              "Private 4-hour corporate boat charters in Ibiza for up to 35 guests with open bar, tapas, sound system and water sports",
+          },
+          price: "1350",
+          priceCurrency: "EUR",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Boat Weddings & Celebrations",
+            description:
+              "Romantic wedding ceremonies and intimate celebrations aboard Salvador Ibiza traditional wooden boat",
+          },
+          price: "1500",
           priceCurrency: "EUR",
         },
       ],
@@ -131,6 +153,8 @@ export async function buildLocalBusinessSchema(
       businessContact.social.instagram,
       businessContact.social.facebook,
       businessContact.social.tripadvisor,
+      businessContact.social.youtube,
+      businessContact.social.tiktok,
     ],
     logo: {
       "@type": "ImageObject",
@@ -196,7 +220,14 @@ export function buildOrganizationSchema(siteBase: string = getSiteUrl()) {
       telephone: businessContact.phones[0],
       email: businessContact.email,
       contactType: "customer service",
-      availableLanguage: ["English", "Spanish", "Dutch"],
+      availableLanguage: ["English", "Spanish", "Dutch", "French"],
     },
+    sameAs: [
+      businessContact.social.instagram,
+      businessContact.social.facebook,
+      businessContact.social.tripadvisor,
+      businessContact.social.youtube,
+      businessContact.social.tiktok,
+    ],
   };
 }

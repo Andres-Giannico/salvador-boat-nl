@@ -12,7 +12,7 @@ export const metadata = enPageMetadata({
   keywords: 'paddle boarding Ibiza, SUP boat trips, paddle board rental Ibiza, stand up paddle boarding, SUP adventure Ibiza, paddle board tours',
   ogTitle: 'Paddle Boarding Boat Trips Ibiza | SUP Adventures',
   ogDescription: 'Amazing paddle boarding boat trips in Ibiza with 15 premium SUP boards included. Explore hidden coves and crystal-clear waters.',
-  ogImage: '/images/boat/chicasentablasup.png',
+  ogImage: '/images/optimized/salvador-ibiza-paddleboard-group.webp',
   ogImageAlt: 'Woman paddle boarding during Ibiza boat trip',
 });
 
@@ -25,7 +25,7 @@ export default async function PaddleBoatTripsPage() {
       "Amazing paddle boarding boat trips in Ibiza with 15 premium SUP boards included. Explore hidden coves and crystal-clear waters on your adventure.",
     path: "/boat-trips/paddle",
     price: "80",
-    image: "/images/boat/chicasentablasup.png",
+    image: "/images/optimized/salvador-ibiza-paddleboard-group.webp",
     duration: "PT3H",
   });
 
@@ -166,7 +166,7 @@ export default async function PaddleBoatTripsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/boat/chicasentablasup.png"
+                  src="/images/optimized/salvador-ibiza-paddleboard-group.webp"
                   alt="Woman paddle boarding during Ibiza boat trip"
                   fill
                   className="object-cover"

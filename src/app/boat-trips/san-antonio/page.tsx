@@ -20,7 +20,7 @@ export default async function SanAntonioBoatTripsPage() {
       "Premium boat trips departing from San Antonio Ibiza. Explore the west coast with our day and sunset cruises including drinks, tapas, and water sports.",
     path: "/boat-trips/san-antonio",
     price: "80",
-    image: "/images/barcodesdedron.jpg",
+    image: "/images/optimized/salvador-ibiza-boat-drone-view.webp",
     duration: "PT3H",
   });
 

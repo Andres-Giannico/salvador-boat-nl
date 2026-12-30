@@ -3,8 +3,10 @@ import PrivateBoatTripsClientPage from './page.client';
 import { FiUsers, FiGift, FiStar, FiCamera, FiCalendar, FiHelpCircle, FiBriefcase } from 'react-icons/fi';
 import { pageMetadata } from '@/lib/page-meta';
 import { buildProductSchema } from '@/lib/product-schema';
+import { buildFaqPageSchema } from '@/lib/faq-schema';
 import { getSiteLocale } from '@/lib/site-locale';
 import { getPrivateCharterSeo } from '@/lib/page-copy/private-charter';
+import { getPrivatePageCopy } from '@/lib/page-copy/private-page';
 
 const locale = getSiteLocale();
 const privateSeo = getPrivateCharterSeo(locale);
@@ -49,7 +51,9 @@ export default async function PrivateBoatTripsPage() {
     path: "/private-boat-trips",
     price: "1350",
     image: "/images/optimized/salvador-ibiza-cala-comte-wide-aerial-view.webp",
+    duration: "PT4H",
   });
+  const faqSchema = buildFaqPageSchema(getPrivatePageCopy(locale).faqs);
 
   return (
     <>
@@ -57,6 +61,11 @@ export default async function PrivateBoatTripsPage() {
         id="private-boat-trips-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <Script
+        id="private-boat-trips-faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <PrivateBoatTripsClientPage perfectFor={perfectForItems} />
     </>

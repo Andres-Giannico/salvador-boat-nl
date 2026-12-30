@@ -22,7 +22,7 @@ export default async function SunsetTripPage() {
     description: sunsetTripSeo.description,
     path: "/boat-trips/sunset-trip",
     price: "80.00",
-    image: "/images/boat/sunset.png",
+    image: "/images/optimized/sunset-sailing-cruise-ibiza.webp",
     includeRating: true,
   });
   const faqSchema = buildFaqPageSchema(getSunsetTripFaqs(locale));

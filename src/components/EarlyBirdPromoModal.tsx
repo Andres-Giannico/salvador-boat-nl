@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -21,14 +22,32 @@ import { getClientSiteLocale, siteLocaleLang } from '@/lib/site-locale';
 
 const COOKIE_CONSENT_KEY = 'cookie_consent_status';
 
+const SUPPRESSED_PATHS = [
+  '/book-now',
+  '/private-boat-trips',
+  '/corporate-events',
+  '/weddings',
+  '/contact',
+];
+
 export default function EarlyBirdPromoModal() {
+  const pathname = usePathname() || '/';
   const locale = useMemo(() => getClientSiteLocale(), []);
   const ui = useMemo(() => getPromoUi(locale), [locale]);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [promo, setPromo] = useState<ActivePromo | null>(null);
 
+  const isSuppressed = SUPPRESSED_PATHS.some(
+    (p) => pathname === p || pathname.startsWith(`${p}/`)
+  );
+
   useEffect(() => {
+    if (isSuppressed) {
+      setOpen(false);
+      return;
+    }
+
     const now = new Date();
     const p = getActivePromo(now, locale);
     if (!p) return;
@@ -49,7 +68,7 @@ export default function EarlyBirdPromoModal() {
     }, delayMs);
 
     return () => clearTimeout(timer);
-  }, [locale]);
+  }, [locale, isSuppressed]);
 
   const dismiss = useCallback(() => {
     if (promo) {

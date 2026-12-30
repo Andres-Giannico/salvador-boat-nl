@@ -5,14 +5,74 @@ import { FiMail, FiMapPin, FiPhone, FiArrowRight } from 'react-icons/fi';
 import { businessContact, formatRegisteredAddress } from '@/config/site';
 import { getThingsToDoCopy } from '@/lib/seo-i18n';
 import { getFooterCopy } from '@/lib/page-copy/footer';
-import { getClientSiteLocale } from '@/lib/site-locale';
+import { getClientSiteLocale, type SiteLocale } from '@/lib/site-locale';
 
 const KAYAK_IBIZA_GUIDE_URL = 'https://www.kayak.es/Ibiza.8085.guide';
+
+const POPULAR_TRIP_LINKS: Record<SiteLocale, { heading: string; links: { href: string; label: string }[] }> = {
+  en: {
+    heading: 'Popular Experiences & Routes',
+    links: [
+      { href: '/boat-trips/day-trip', label: 'Day Boat Trip' },
+      { href: '/boat-trips/sunset-trip', label: 'Sunset Boat Trip' },
+      { href: '/boat-trips/family', label: 'Family Boat Trips' },
+      { href: '/boat-trips/groups', label: 'Group Boat Trips' },
+      { href: '/boat-trips/san-antonio', label: 'San Antonio Departures' },
+      { href: '/boat-trips/snorkeling', label: 'Snorkeling Trips' },
+      { href: '/boat-trips/paddle', label: 'Paddle Boarding (SUP)' },
+      { href: '/hen-stag-boat-ibiza', label: 'Hen, Stag & Birthdays' },
+      { href: '/routes', label: 'Routes & Coves' },
+    ],
+  },
+  es: {
+    heading: 'Experiencias y rutas populares',
+    links: [
+      { href: '/boat-trips/day-trip', label: 'Excursión de día' },
+      { href: '/boat-trips/sunset-trip', label: 'Excursión atardecer' },
+      { href: '/boat-trips/family', label: 'Barco para familias' },
+      { href: '/boat-trips/groups', label: 'Barco para grupos' },
+      { href: '/boat-trips/san-antonio', label: 'Salidas desde San Antonio' },
+      { href: '/boat-trips/snorkeling', label: 'Snorkel en Ibiza' },
+      { href: '/boat-trips/paddle', label: 'Paddle surf (SUP)' },
+      { href: '/hen-stag-boat-ibiza', label: 'Despedidas y cumpleaños' },
+      { href: '/routes', label: 'Rutas y calas' },
+    ],
+  },
+  nl: {
+    heading: 'Populaire ervaringen & routes',
+    links: [
+      { href: '/boat-trips/day-trip', label: 'Dagtocht' },
+      { href: '/boat-trips/sunset-trip', label: 'Zonsondergang' },
+      { href: '/boat-trips/family', label: 'Gezinsboottochten' },
+      { href: '/boat-trips/groups', label: 'Groepsboottochten' },
+      { href: '/boat-trips/san-antonio', label: 'Vanuit San Antonio' },
+      { href: '/boat-trips/snorkeling', label: 'Snorkelen' },
+      { href: '/boat-trips/paddle', label: 'Paddleboarding (SUP)' },
+      { href: '/hen-stag-boat-ibiza', label: 'Vrijgezellen & verjaardag' },
+      { href: '/routes', label: 'Routes & baaien' },
+    ],
+  },
+  fr: {
+    heading: 'Expériences et itinéraires populaires',
+    links: [
+      { href: '/boat-trips/day-trip', label: 'Excursion journée' },
+      { href: '/boat-trips/sunset-trip', label: 'Coucher de soleil' },
+      { href: '/boat-trips/family', label: 'Sorties famille' },
+      { href: '/boat-trips/groups', label: 'Sorties de groupe' },
+      { href: '/boat-trips/san-antonio', label: 'Départ San Antonio' },
+      { href: '/boat-trips/snorkeling', label: 'Snorkeling' },
+      { href: '/boat-trips/paddle', label: 'Paddle (SUP)' },
+      { href: '/hen-stag-boat-ibiza', label: 'EVJF, EVG & anniversaires' },
+      { href: '/routes', label: 'Itinéraires & criques' },
+    ],
+  },
+};
 
 const Footer = () => {
   const year = new Date().getFullYear();
   const locale = getClientSiteLocale();
   const f = getFooterCopy(locale);
+  const popularTrips = POPULAR_TRIP_LINKS[locale];
   const thingsToDoLabel = getThingsToDoCopy(locale).footerLink;
 
   const [phone1, phone2] = businessContact.phones;
@@ -209,6 +269,24 @@ const Footer = () => {
                   </a>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Popular Experiences & Routes internal linking row */}
+          <div className="mt-10 pt-8 border-t border-gray-200">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4 text-center md:text-left">
+              {popularTrips.heading}
+            </h3>
+            <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2">
+              {popularTrips.links.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-gray-600 hover:text-blue-600 transition duration-300"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

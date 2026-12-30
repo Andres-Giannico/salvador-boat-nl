@@ -56,7 +56,7 @@ const allImages: GalleryImage[] = [
   { src: "/images/optimized/salvador-ibiza-cala-comte-red-deck-aerial.webp", alt: "Aerial drone photo of Salvador Ibiza with its red deck in Cala Comte" },
   { src: "/images/optimized/toasting-drinks-ibiza-boat.webp", alt: "Friends toasting with drinks at the boat's bar" },
   { src: "/images/optimized/happy-friends-boat-stern-ibiza.webp", alt: "Happy and smiling friends on the stern of Salvador Ibiza" },
-  { src: "/images/boat/chicasentablasup.png", alt: "Group having fun on a large paddleboard" },
+  { src: "/images/optimized/salvador-ibiza-paddleboard-group.webp", alt: "Group having fun on a large paddleboard" },
   { src: "/images/optimized/salvador-ibiza-boat-aerial-shot.webp", alt: "Panoramic aerial view of Salvador Ibiza" },
   { src: "/images/boat/private-new/tapasycavapopabarco_1.webp", alt: "Tapas and cava served on the boat stern" },
   { src: "/images/boat/private-new/tapasenbarco_1.webp", alt: "Selection of tapas on the boat" },

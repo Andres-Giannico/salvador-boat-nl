@@ -53,7 +53,7 @@ const galleryImages = [
   // Original images from /images/boat/
   { src: "/images/optimized/salvador-ibiza-boat-cave-exploration.webp", alt: "View from inside a sea cave on Salvador Ibiza" },
   { src: "/images/optimized/friends-ibiza-sunset-boat.webp", alt: "Group enjoying the sunset on Salvador Ibiza" },
-  { src: "/images/boat/chicasentablasup.png", alt: "Paddleboarding near the cliffs from Salvador Ibiza" },
+  { src: "/images/optimized/salvador-ibiza-paddleboard-group.webp", alt: "Paddleboarding near the cliffs from Salvador Ibiza" },
   { src: "/images/optimized/drinks-cave-sunset-ibiza.webp", alt: "Glass of cava during sunset cruise on Salvador Ibiza" },
   { src: "/images/optimized/happy-friends-boat-stern-ibiza.webp", alt: "Happy group posing on the back of Salvador Ibiza" },
   { src: "/images/optimized/salvador-ibiza-boat-tapas-service.webp", alt: "Close-up of tapas served on Salvador Ibiza" },

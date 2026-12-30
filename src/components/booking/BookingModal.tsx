@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import Head from 'next/head';
 import Script from 'next/script';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogOverlay } from "@/components/ui/dialog";
@@ -86,13 +85,20 @@ const BookingModal: React.FC<BookingModalProps> = ({
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!TURBNB_WIDGET_CSS || typeof document === 'undefined') return;
+    const linkId = 'turbnb-widget-css';
+    if (!document.getElementById(linkId)) {
+      const link = document.createElement('link');
+      link.id = linkId;
+      link.rel = 'stylesheet';
+      link.href = TURBNB_WIDGET_CSS;
+      document.head.appendChild(link);
+    }
+  }, []);
+
   return (
     <>
-      {TURBNB_WIDGET_CSS ? (
-        <Head>
-          <link href={TURBNB_WIDGET_CSS} rel="stylesheet" />
-        </Head>
-      ) : null}
       <Script 
         src={TURBNB_WIDGET_JS}
         strategy="lazyOnload"
